@@ -52,6 +52,7 @@
   .txt:focus { border-color:var(--gold); }
   .txt.code { width:150px; letter-spacing:6px; text-transform:uppercase; font-family:"Russo One",sans-serif; }
   #onlinePanel .btn { margin-top:0; font-size:20px; padding:11px 30px; }
+  #garage { background:radial-gradient(ellipse at 50% 0%, rgba(20,24,70,.55), rgba(5,6,20,.92) 70%); }
   #lobby { background:radial-gradient(ellipse at 50% 0%, rgba(20,24,70,.4), rgba(5,6,20,.86) 70%); }
   .roomCode { font-family:"Russo One",sans-serif; font-size:56px; letter-spacing:10px; color:var(--gold); text-shadow:0 4px 0 #3a1000; }
   .smallBtn { font:inherit; font-size:13px; font-weight:800; padding:6px 14px; border-radius:20px; border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.1); color:#fff; cursor:pointer; margin-left:8px; vertical-align:middle; }
@@ -77,9 +78,43 @@
   .drv small { display:block; font-size:11px; opacity:.7; font-weight:700; margin-top:1px; }
   .drv .bars { margin:6px 9px 0; display:grid; grid-template-columns:auto 1fr; gap:3px 5px; align-items:center; font-size:10px; opacity:.9; text-align:left; }
   .drv .bars span { height:5px; border-radius:3px; background:rgba(255,255,255,.15); overflow:hidden; }
+  #questBox { position:absolute; left:50%; top:140px; transform:translateX(-50%); padding:6px 16px; border-radius:14px; font-size:18px; font-weight:900; text-align:center; white-space:nowrap; }
+  #questBox small { display:block; font-size:12px; opacity:.8; font-weight:700; }
+  #questBox .st { color:#ffd23f; letter-spacing:2px; }
+  #questCards { margin-top:4px; }
+  .qch { font-size:14px; font-weight:900; margin:14px 0 8px; opacity:.9; }
+  .qch small { font-weight:700; opacity:.7; margin-left:8px; }
+  .qgrid { display:grid; grid-template-columns:repeat(6, 1fr); gap:8px; }
+  .qcard { position:relative; padding:9px 4px 7px; border-radius:14px; border:2px solid rgba(255,255,255,.18); background:rgba(255,255,255,.06); cursor:pointer; text-align:center; font-weight:800; font-size:13px; transition:.15s; min-width:0; }
+  .qcard .ic { font-size:22px; display:block; }
+  .qcard .no { position:absolute; left:7px; top:4px; font-size:11px; opacity:.6; }
+  .qcard small { display:block; font-size:10.5px; opacity:.65; margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .qcard .st { color:#ffd23f; font-size:12px; letter-spacing:1px; margin-top:3px; }
+  .qcard.sel { border-color:var(--gold); background:rgba(255,210,63,.15); }
+  .qcard.boss { background:linear-gradient(160deg, rgba(160,40,200,.25), rgba(60,10,40,.35)); }
+  .qcard.lock { opacity:.38; cursor:not-allowed; }
+  #questGoal { font-size:14px; opacity:.95; margin-top:12px; padding:8px 12px; border-radius:12px; background:rgba(255,210,63,.1); }
+  .drv.locked { opacity:.45; }
+  .drv.locked .bars, .drv.locked .skill { filter:grayscale(1); }
+  .drv .lk { display:block; font-size:9.5px; color:#ffb0b0; margin-top:4px; padding:0 4px; line-height:1.25; }
+  .skins { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+  .skin { width:96px; padding:9px 4px 7px; border-radius:14px; border:2px solid rgba(255,255,255,.18); background:rgba(255,255,255,.06); cursor:pointer; font-weight:800; font-size:13px; }
+  .skin i { display:block; width:34px; height:34px; border-radius:50%; margin:0 auto 5px; border:3px solid #fff; }
+  .skin.sel { border-color:var(--gold); background:rgba(255,210,63,.15); }
+  .skin.lock { opacity:.4; cursor:not-allowed; }
+  .skin small { display:block; font-size:9.5px; opacity:.75; margin-top:3px; line-height:1.25; }
+  .achs { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; text-align:left; }
+  .ach { display:flex; gap:8px; align-items:center; padding:8px 10px; border-radius:12px; background:rgba(255,255,255,.06); font-size:13px; font-weight:800; }
+  .ach .ic { font-size:24px; }
+  .ach small { display:block; font-size:11px; opacity:.7; font-weight:700; }
+  .ach.off { opacity:.35; filter:grayscale(1); }
+  #toast { position:fixed; right:18px; top:18px; z-index:60; padding:10px 18px; border-radius:14px; background:rgba(20,16,50,.92); border:2px solid var(--gold); color:#fff; font-weight:900; font-size:16px; transform:translateX(140%); transition:transform .35s; pointer-events:none; max-width:300px; }
+  #toast.on { transform:none; }
+  #toast small { display:block; font-size:12px; opacity:.8; font-weight:700; margin-top:2px; }
+  @media (max-width:760px) { .qgrid { grid-template-columns:repeat(3, 1fr); } .achs { grid-template-columns:1fr 1fr; } #questBox, #elimBox { font-size:14px; top:78px; } }
   .drv .skill { margin:6px 7px 0; padding:4px 3px; border-radius:8px; background:rgba(255,210,63,.12); font-size:11px; color:#ffe27a; line-height:1.25; }
   .drv .skill small { font-size:9.5px; color:#fff; opacity:.75; margin-top:2px; }
-  #elimBox { position:absolute; left:50%; top:16px; transform:translateX(-50%); padding:6px 16px; border-radius:14px; font-size:20px; font-weight:900; text-align:center; }
+  #elimBox { position:absolute; left:50%; top:140px; transform:translateX(-50%); padding:6px 16px; border-radius:14px; font-size:20px; font-weight:900; text-align:center; }
   #elimBox.danger { background:rgba(220,30,30,.55); animation:elimPulse .5s infinite alternate; }
   @keyframes elimPulse { to { transform:translateX(-50%) scale(1.08); } }
   .drv .bars span i { display:block; height:100%; margin:0; border:0; border-radius:3px; box-shadow:none; background:linear-gradient(90deg,#ffd23f,#ff8a00); }
@@ -198,6 +233,7 @@
   <div id="sub" class="stroke"></div>
   <div id="wrong" class="stroke hidden">⚠ 逆行!</div>
   <div id="elimBox" class="glass stroke hidden"></div>
+  <div id="questBox" class="glass stroke hidden"></div>
   <div id="tilt" class="hidden"><i></i></div>
 </div>
 
@@ -209,13 +245,15 @@
 <div id="menu" class="overlay">
   <div class="panel">
     <h1>卡丁狂飙</h1>
-    <div class="tag">KART RUSH · 12 条赛道 · 环游世界名胜</div>
+    <div class="tag">KART RUSH · 14 条赛道 · 24 个关卡 · 环游世界名胜</div>
     <div class="label">游戏模式</div>
-    <div class="seg" id="modeSeg"><button data-m="race">单场比赛</button><button data-m="gp">大奖赛</button><button data-m="tt">计时赛</button><button data-m="elim">淘汰赛</button><button data-m="online">联网对战</button></div>
+    <div class="seg" id="modeSeg"><button data-m="race">单场比赛</button><button data-m="gp">大奖赛</button><button data-m="tt">计时赛</button><button data-m="elim">淘汰赛</button><button data-m="quest">闯关</button><button data-m="online">联网对战</button></div>
     <div class="modeDesc" id="modeDesc"></div>
     <div class="label" id="trackLabel">选择赛道</div>
     <div class="tracks" id="trackCards"></div>
     <div class="tracks cups hidden" id="cupCards"></div>
+    <div id="questCards" class="hidden"></div>
+    <div id="questGoal" class="modeDesc hidden"></div>
     <div id="onlinePanel" class="hidden">
       <div class="label">你的昵称</div>
       <input id="nameInput" class="txt" maxlength="12" placeholder="输入昵称">
@@ -226,7 +264,7 @@
     </div>
     <div class="label">选择车手</div>
     <div class="drivers" id="drivers"></div>
-    <div class="label">难度</div>
+    <div class="label" id="ccLabel">难度</div>
     <div class="seg" id="ccSeg"><button data-cc="50">50cc 休闲</button><button data-cc="100">100cc 标准</button><button data-cc="150">150cc 极速</button></div>
     <div class="label">画质 · 转向辅助</div>
     <div class="row"><div class="seg" id="qualitySeg"><button data-q="high">精致画质</button><button data-q="low">流畅优先</button></div>
@@ -237,7 +275,7 @@
         <div class="seg" id="sensSeg"><button data-s="34">灵敏度 低</button><button data-s="25">中</button><button data-s="17">高</button></div></div>
       <div class="modeDesc" id="gyroMsg"></div>
     </div>
-    <div><button class="btn" id="startBtn">开始比赛!</button></div>
+    <div><button class="btn" id="startBtn">开始比赛!</button><button class="btn alt" id="garageBtn" style="margin-left:10px">🏆 成就 · 车库</button></div>
     <div class="help">
       <kbd>W</kbd><kbd>↑</kbd> 油门 &nbsp; <kbd>S</kbd><kbd>↓</kbd> 刹车/倒车 &nbsp; <kbd>A</kbd><kbd>D</kbd> 转向 &nbsp; <kbd>C</kbd> 后视<br>
       <kbd>空格</kbd> 或 <kbd>X</kbd> / <kbd>J</kbd> 转弯时按住漂移，蓄到 <span style="color:#6cf">蓝</span> / <span style="color:#ff9d2e">橙</span> / <span style="color:#c45cff">紫</span> / <span style="background:linear-gradient(90deg,#ff5e5e,#ffd23f,#4fe08a,#4fc3ff,#c45cff);-webkit-background-clip:text;color:transparent">彩虹</span>火花松开加速 · 飞跃坡道时按 <kbd>空格</kbd> 做特技，落地加速<br>
@@ -284,6 +322,18 @@
     <div class="row"><button class="btn" id="lobbyStart">开始比赛!</button><button class="btn alt" id="lobbyLeave" style="margin-top:22px">离开房间</button></div>
   </div>
 </div>
+<div id="garage" class="overlay hidden">
+  <div class="panel">
+    <h1 style="font-size:52px">成就 · 车库</h1>
+    <div class="tag" id="garageSub"></div>
+    <div class="label">涂装（只改变你自己的车）</div>
+    <div class="skins" id="skinList"></div>
+    <div class="label">成就</div>
+    <div class="achs" id="achList"></div>
+    <div class="row"><button class="btn" id="garageClose">返回</button></div>
+  </div>
+</div>
+<div id="toast"></div>
 <div id="flashFx"></div>
 <div id="loading" class="hidden">赛道搭建中…</div>
 
@@ -302,7 +352,8 @@
    ===================================================================== */
 const $ = id => document.getElementById(id);
 const V3 = THREE.Vector3;
-const LAPS = 3, GRAV = 36, VOID = -1e4, CURB = 1.6, ACC = 24, BRAKE = 45, TURN = 2.0;
+let LAPS = 3; // 闯关模式里每关圈数不同
+const GRAV = 36, VOID = -1e4, CURB = 1.6, ACC = 24, BRAKE = 45, TURN = 2.0;
 let MAXS = 40;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -427,9 +478,138 @@ const STAT_NAMES = ['极速', '加速', '操控', '重量'];
 const CCS = { 50:{ max:33, ai:0.86 }, 100:{ max:40, ai:0.92 }, 150:{ max:47, ai:0.975 } };
 const CUPS = [ { id:'mushroom', name:'蘑菇杯', icon:'🍄', tracks:[0, 2, 4] }, { id:'star', name:'星光杯', icon:'⭐', tracks:[1, 3, 5] } ];
 const GP_PTS = [15, 12, 10, 8, 7, 6];
-const MODE_DESC = { online:'和朋友实时联机：创建房间后把邀请链接发给好友，最多 6 人，空位可由电脑补位', race:'和 5 位电脑车手比 3 圈', gp:'连续 3 条赛道累计积分（15 / 12 / 10 / 8 / 7 / 6），争夺金杯', tt:'独自冲刺：开局 3 个蘑菇，挑战你自己最快一次的幽灵车', elim:'开跑 25 秒后，每 20 秒淘汰一次最后一名，坚持到最后的就是冠军' };
+const MODE_DESC = { online:'和朋友实时联机：创建房间后把邀请链接发给好友，最多 6 人，空位可由电脑补位', race:'和 5 位电脑车手比 3 圈', gp:'连续 3 条赛道累计积分（15 / 12 / 10 / 8 / 7 / 6），争夺金杯', tt:'独自冲刺：开局 3 个蘑菇，挑战你自己最快一次的幽灵车', elim:'开跑 25 秒后，每 20 秒淘汰一次最后一名，坚持到最后的就是冠军', quest:'4 章 24 关，每关一个挑战目标，最多 3 星；攒星解锁新章节、涂装和车手' };
 const ELIM_FIRST = 25, ELIM_EVERY = 20;
-const isElim = () => mode === 'elim' || (mode === 'online' && !!NET.settings.elim);
+const isElim = () => mode === 'elim' || (mode === 'online' && !!NET.settings.elim) || (mode === 'quest' && !!Q && QUEST[questIdx].goal.type === 'elim');
+
+/* ---------- 闯关模式：4 章 24 关 ----------
+   goal.type：rank 名次 / coins 金币 / time 用时 / drift 漂移加速 / trick 特技 / nohit 少挨打 / ko 道具命中 / elim 淘汰赛 / boss 赛过魔王
+   goal.s：一、二、三星门槛（rank / elim / nohit / time 越小越好，其余越大越好） */
+const CHAPTERS = [
+  { name:'第一章 · 新手上路', need:0 }, { name:'第二章 · 技术流', need:10 },
+  { name:'第三章 · 极限挑战', need:25 }, { name:'第四章 · 魔王之巅', need:42 },
+];
+const QUEST = [
+  { name:'初次发车', t:0, cc:50, laps:2, ai:5, goal:{ type:'rank', s:[3, 2, 1] } },
+  { name:'沙海拾金', t:4, cc:50, laps:2, ai:0, goal:{ type:'coins', s:[8, 12, 16] } },
+  { name:'漂移入门', t:2, cc:50, laps:2, ai:3, goal:{ type:'drift', s:[3, 6, 9] } },
+  { name:'火山飞人', t:1, cc:50, laps:2, ai:0, goal:{ type:'trick', s:[2, 3, 4] } },
+  { name:'草原计时', t:0, cc:50, laps:2, ai:0, tt:true, goal:{ type:'time', s:[0, 0, 0], par:[1.12, 1.03, 0.96] } },
+  { name:'草原霸主', t:0, cc:50, laps:2, ai:0, boss:{ name:'草原霸主', lv:1, c:0x5a8a2a }, goal:{ type:'boss', s:[0, 1.5, 3] } },
+  { name:'毫发无伤', t:3, cc:100, laps:2, ai:5, goal:{ type:'nohit', need:3, s:[2, 1, 0] } },
+  { name:'道具大师', t:6, cc:100, laps:2, ai:5, goal:{ type:'ko', s:[2, 4, 6] } },
+  { name:'冰上舞者', t:12, cc:100, laps:2, ai:3, goal:{ type:'drift', s:[5, 8, 12] } },
+  { name:'沙漠淘汰', t:4, cc:100, ai:5, goal:{ type:'elim', s:[3, 2, 1] } },
+  { name:'金字塔寻宝', t:8, cc:100, laps:2, ai:2, goal:{ type:'coins', s:[10, 15, 20] } },
+  { name:'金门魔王', t:7, cc:100, laps:2, ai:0, boss:{ name:'金门魔王', lv:2, c:0xc0392b }, goal:{ type:'boss', s:[0, 1.5, 3] } },
+  { name:'火山时速', t:1, cc:100, laps:2, ai:0, tt:true, goal:{ type:'time', s:[0, 0, 0], par:[1.12, 1.03, 0.96] } },
+  { name:'长城特技', t:10, cc:100, laps:2, ai:3, goal:{ type:'trick', s:[2, 3, 4] } },
+  { name:'巴黎神射手', t:9, cc:150, laps:2, ai:5, goal:{ type:'ko', s:[3, 5, 7] } },
+  { name:'富士山之巅', t:11, cc:150, laps:3, ai:5, goal:{ type:'rank', s:[3, 2, 1] } },
+  { name:'矿坑求生', t:13, cc:150, laps:2, ai:5, goal:{ type:'nohit', need:3, s:[2, 1, 0] } },
+  { name:'熔岩魔王', t:13, cc:150, laps:2, ai:0, boss:{ name:'熔岩魔王', lv:3, c:0xff5a10 }, goal:{ type:'boss', s:[0, 1.5, 3] } },
+  { name:'彩虹冲刺', t:5, cc:150, laps:2, ai:0, tt:true, goal:{ type:'time', s:[0, 0, 0], par:[1.12, 1.03, 0.96] } },
+  { name:'极光淘汰', t:12, cc:150, ai:5, goal:{ type:'elim', s:[3, 2, 1] } },
+  { name:'霓虹淘金', t:3, cc:150, laps:2, ai:5, goal:{ type:'coins', s:[10, 16, 22] } },
+  { name:'漂移宗师', t:11, cc:150, laps:2, ai:3, goal:{ type:'drift', s:[8, 12, 16] } },
+  { name:'星河乱斗', t:5, cc:150, laps:2, ai:5, goal:{ type:'ko', s:[3, 5, 8] } },
+  { name:'终焉魔王', t:5, cc:150, laps:3, ai:0, boss:{ name:'终焉魔王', lv:4, c:0x7a2ad0 }, goal:{ type:'boss', s:[0, 1.5, 3] } },
+];
+const GOAL_TXT = {
+  rank:g => `拿到前 ${g.s[0]} 名（第 ${g.s[1]} 名 ★★，冠军 ★★★）`,
+  coins:g => `收集 ${g.s[0]} 枚金币并完赛（${g.s[1]} 枚 ★★，${g.s[2]} 枚 ★★★）`,
+  time:() => '独自冲刺，跑进目标时间（三档时间对应 1~3 星）',
+  drift:g => `打出 ${g.s[0]} 次橙色以上的漂移加速（${g.s[1]} 次 ★★，${g.s[2]} 次 ★★★）`,
+  trick:g => `飞跃坡道时做 ${g.s[0]} 次空中特技（${g.s[1]} 次 ★★，${g.s[2]} 次 ★★★）`,
+  nohit:g => `前 ${g.need} 名完赛，被击中不超过 ${g.s[0]} 次（${g.s[1]} 次 ★★，零失误 ★★★）`,
+  ko:g => `用道具命中对手 ${g.s[0]} 次并完赛（${g.s[1]} 次 ★★，${g.s[2]} 次 ★★★）`,
+  elim:g => `淘汰赛坚持到前 ${g.s[0]} 名（前 ${g.s[1]} 名 ★★，冠军 ★★★）`,
+  boss:g => `一对一赛过魔王（领先 ${g.s[1]} 秒 ★★，领先 ${g.s[2]} 秒 ★★★）。魔王会扔香蕉、放红龟壳！`,
+};
+const GOAL_ICON = { rank:'🏁', coins:'🪙', time:'⏱', drift:'🔥', trick:'🤸', nohit:'😇', ko:'🎯', elim:'💥', boss:'👹' };
+// 每条赛道一圈的参考用时（秒，按 100cc 计算；计时关的门槛 = 参考用时 × 圈数 × par × 速度系数）
+const PAR_LAP = { meadow:36, lava:38, rainbow:55 };
+let questIdx = +(store.get('kr-qidx') || 0) % QUEST.length, Q = null;
+function questStars(){ try { return JSON.parse(store.get('kr-quest') || '{}'); } catch (e) { return {}; } }
+function totalStars(){ const q = questStars(); return Object.values(q).reduce((a, b) => a + b, 0); }
+function questUnlocked(i){
+  if (i === 0) return true;
+  const q = questStars(), ch = Math.floor(i / 6);
+  if (totalStars() < CHAPTERS[ch].need) return false;
+  return (q[i - 1] || 0) > 0;
+}
+function questTimeGoal(L){
+  const base = (PAR_LAP[TRACKS[L.t].id] || 45) * (L.laps || 3) * (40 / CCS[L.cc].max);
+  return L.goal.par.map(f => Math.round(base * f * 10) / 10);
+}
+
+/* ---------- 成就 · 涂装 · 解锁 ---------- */
+const ACH = [
+  { id:'first_win', i:'🏆', n:'首胜', d:'任意比赛拿到第一名' },
+  { id:'rainbow', i:'🌈', n:'彩虹之路', d:'打出一次彩虹漂移' },
+  { id:'block', i:'🍌', n:'背后有眼', d:'用拖在车尾的道具挡下一次攻击' },
+  { id:'bubble', i:'🫧', n:'安全气泡', d:'用护盾挡下一次攻击' },
+  { id:'freeze', i:'❄️', n:'冰封千里', d:'用冰冻地雷冻住对手' },
+  { id:'elim_win', i:'💥', n:'最后幸存者', d:'赢得一场淘汰赛' },
+  { id:'gold_cup', i:'🥇', n:'金杯得主', d:'大奖赛拿到金杯' },
+  { id:'rich', i:'🪙', n:'小富翁', d:'一场比赛中金币攒到 10 枚' },
+  { id:'trick5', i:'🤸', n:'空中飞人', d:'一场比赛里做 5 次特技' },
+  { id:'tt_record', i:'⏱', n:'自我超越', d:'刷新一次计时赛纪录' },
+  { id:'online', i:'🌐', n:'网友见面', d:'完成一场联网对战' },
+  { id:'nohit', i:'😇', n:'毫发无伤', d:'没被击中过、前三名完赛' },
+  { id:'boss1', i:'👹', n:'屠魔者', d:'击败第一个魔王' },
+  { id:'boss_all', i:'😈', n:'魔王克星', d:'击败全部 4 个魔王' },
+  { id:'star10', i:'⭐', n:'初露锋芒', d:'闯关累计 10 颗星' },
+  { id:'star40', i:'🌟', n:'星光闪耀', d:'闯关累计 40 颗星' },
+  { id:'star72', i:'💫', n:'完美主义', d:'闯关全部 72 颗星' },
+  { id:'world', i:'🌍', n:'环游世界', d:'在全部 14 条赛道上完赛' },
+];
+const SKINS = [
+  { id:'', n:'原厂涂装', req:null },
+  { id:'chrome', n:'镜面银', c:0xdfe6ee, rough:0.06, metal:1, req:{ ach:'star10' } },
+  { id:'gold', n:'黄金', c:0xffc23a, rough:0.18, metal:1, req:{ ach:'gold_cup' } },
+  { id:'carbon', n:'暗夜碳纤', c:0x18181e, rough:0.45, metal:0.3, req:{ ach:'boss1' } },
+  { id:'ice', n:'极光冰晶', c:0x9fe8ff, rough:0.1, metal:0.2, glow:0x2a8fbf, req:{ ach:'freeze' } },
+  { id:'lava', n:'熔岩', c:0xff5a10, rough:0.4, metal:0.2, glow:0xa02000, req:{ ach:'elim_win' } },
+  { id:'rainbow', n:'流光彩虹', c:0xffffff, rough:0.15, metal:0.6, rainbow:true, req:{ stars:60 } },
+];
+// 解锁车手（序号 6、7）
+DRIVERS.push(
+  { n:'银狐', c:0xb8c4d0, st:[4, 4, 3, 2], d:'幸运玩家', p:'luck', sk:'🍀 幸运', sd:'道具箱更容易开出好道具', req:{ stars:25 } },
+  { n:'墨影', c:0x2a2a48, st:[4, 3, 4, 3], d:'暗影猎手', p:'magnet', sk:'🧲 磁力', sd:'吸取身边更远处的金币', req:{ ach:'boss_all' } },
+);
+const BASE_DRIVERS = 6;
+function achSet(){ try { return new Set(JSON.parse(store.get('kr-ach') || '[]')); } catch (e) { return new Set(); } }
+function reqMet(r){ if (!r) return true; if (r.ach) return achSet().has(r.ach); if (r.stars) return totalStars() >= r.stars; return true; }
+function reqTxt(r){ if (!r) return ''; if (r.ach) { const a = ACH.find(x => x.id === r.ach); return `达成成就「${a.n}」`; } return `闯关累计 ${r.stars} 颗星`; }
+const driverUnlocked = i => reqMet(DRIVERS[i].req);
+let skinId = store.get('kr-skin') || '';
+function unlockAch(id){
+  const s = achSet(); if (s.has(id)) return;
+  s.add(id); store.set('kr-ach', JSON.stringify([...s]));
+  const a = ACH.find(x => x.id === id); if (!a) return;
+  toast(`${a.i} 成就解锁：${a.n}`, a.d);
+  // 解锁了新涂装 / 车手时一并提示
+  for (const sk of SKINS) if (sk.req && sk.req.ach === id) setTimeout(() => toast('🎨 新涂装', sk.n), 1600);
+  for (const d of DRIVERS) if (d.req && d.req.ach === id) setTimeout(() => toast('🧑‍🚀 新车手', d.n), 1600);
+}
+function checkStarAch(){
+  const t = totalStars();
+  if (t >= 10) unlockAch('star10'); if (t >= 40) unlockAch('star40'); if (t >= 72) unlockAch('star72');
+}
+let toastQ = Promise.resolve();
+function toast(title, sub){
+  toastQ = toastQ.then(() => new Promise(res => {
+    const el = $('toast'); el.innerHTML = `<b>${esc(title)}</b><small>${esc(sub || '')}</small>`; el.classList.add('on');
+    if (AC) [880, 1175].forEach((f, i) => setTimeout(() => sfx(f, 0.12, 'square', 0.04), i * 90));
+    setTimeout(() => { el.classList.remove('on'); setTimeout(res, 350); }, 2600);
+  }));
+}
+function applySkinToKart(k){
+  const sk = SKINS.find(x => x.id === skinId); if (!sk || !sk.id || !k.paint) return;
+  k.paint.color.copy(C(sk.c)); k.paint.roughness = sk.rough; k.paint.metalness = sk.metal;
+  k.skin = sk; if (sk.glow) k.paint.emissive.copy(C(sk.glow));
+}
 const ITEM_ICON = { mushroom:'🍄', mush3:'🍄', banana:'🍌', shell:'🐢', redshell:'🐢', bomb:'💣', lightning:'⚡', star:'⭐', shield:'🫧', mine:'❄️' };
 
 function sampleTrack(def){
@@ -1860,6 +2040,33 @@ class Kart {
   get fwd(){ return new V3(Math.sin(this.heading), 0, Math.cos(this.heading)); }
 }
 
+// ---------- 魔王 ----------
+function makeBoss(b){
+  const drv = { n:b.name, c:b.c, st:[4, 3, 3, 5], d:'魔王', p:'boss' };
+  const k = new Kart(drv, 0, false);
+  k.boss = b; k.baseS = 1.35; k.wt = 8; k.name = '👑 ' + b.name;
+  k.skill = 0.9 + b.lv * 0.03; k.spdM = 1.02 + b.lv * 0.01;
+  k.bossT = 6; k.g.add(nameTag('👑 ' + b.name, b.c));
+  return k;
+}
+// 魔王每隔几秒出一招：玩家在前面就放红龟壳追，在后面就往身后丢香蕉 / 地雷，偶尔扔炸弹
+function bossAttack(k, dt){
+  if (!player || player.out || state !== 'race') return;
+  k.bossT -= dt; if (k.bossT > 0 || k.spinT > 0 || k.item) return;
+  const lv = k.boss.lv; k.bossT = 8 - lv * 1.2 + Math.random() * 1.5; // 1 级魔王约 7~8 秒出一招，4 级约 3~5 秒
+  const gap = player.prog - k.prog, ahead = gap > 0;
+  if (Math.abs(gap) > N * 0.5) return;
+  let it;
+  if (ahead) it = Math.random() < (lv - 1) * 0.15 ? 'redshell' : 'shell';
+  else it = lv >= 3 && Math.random() < 0.3 ? 'bomb' : lv >= 2 && Math.random() < 0.4 ? 'mine' : 'banana';
+  if (it === 'bomb') { k.heading += Math.PI; } // 炸弹往后扔
+  k.item = it; k.itemCount = 1; useItem(k);
+  if (it === 'bomb') k.heading -= Math.PI;
+  const p = projs[projs.length - 1];
+  if (p && p.owner === k && p.type === 'redshell') p.target = player;
+  if (Math.hypot(player.pos.x - k.pos.x, player.pos.z - k.pos.z) < 60) flash(ahead ? '👹 魔王出招了!' : '👹 小心魔王的陷阱!', 700, true);
+}
+
 // 找到最近的赛道采样点，计算横向偏移与地面高度
 function probe(o, win = 40){
   let bi = o.idx, best = 1e18; const oy = o.y ?? 0;
@@ -1881,11 +2088,14 @@ function probe(o, win = 40){
 }
 
 function spawnKarts(){
-  const order = mode === 'online' ? NET.grid.map(e => e.driver) : mode === 'tt' ? [driverIdx] : DRIVERS.map((d, i) => i).filter(i => i !== driverIdx).concat([driverIdx]);
+  const L = mode === 'quest' ? QUEST[questIdx] : null;
+  const ais = Array.from({ length:BASE_DRIVERS }, (d, i) => i).filter(i => i !== driverIdx).slice(0, L ? L.ai : 5);
+  const order = mode === 'online' ? NET.grid.map(e => e.driver) : mode === 'tt' ? [driverIdx] : (L && L.boss ? [-1] : []).concat(ais, [driverIdx]);
   NET.byNid.clear();
   order.forEach((di, g) => {
     const ne = mode === 'online' ? NET.grid[g] : null;
-    const k = new Kart(DRIVERS[di], di + 1, ne ? ne.nid === NET.id : di === driverIdx);
+    const k = di < 0 ? makeBoss(L.boss) : new Kart(DRIVERS[di], di + 1, ne ? ne.nid === NET.id : di === driverIdx);
+    if (k.isPlayer) applySkinToKart(k);
     if (ne) {
       k.nid = ne.nid; k.remote = !(k.isPlayer || (ne.nid.startsWith('ai') && NET.host)); k.snaps = [];
       k.name = ne.name || DRIVERS[di].n + '·电脑'; NET.byNid.set(ne.nid, k);
@@ -2039,7 +2249,7 @@ function rollItem(rank){
 }
 function giveItem(k){
   if (k.item || k.rolling) return;
-  const it = rollItem(k.rank);
+  const it = rollItem(k.pv === 'luck' ? Math.min(6, k.rank + 2) : k.rank);
   if (k.isPlayer) { k.rolling = 1.1; k.pending = it; sfx(900, 0.08, 'square', 0.05); }
   else { k.item = it; k.itemCount = it === 'mush3' ? 3 : 1; k.aiItemT = 0.8 + Math.random() * 3; }
 }
@@ -2053,7 +2263,7 @@ function useItem(k){
     case 'shell': { const sp = Math.max(70, k.speed + 40); spawnProj('shell', k, new V3(k.pos.x + f.x * 3, 0, k.pos.z + f.z * 3), f.clone().multiplyScalar(sp)); if (k.isPlayer) sfx(500, 0.15, 'square', 0.06, -200); break; }
     case 'redshell': { const p = spawnProj('redshell', k, new V3(k.pos.x + f.x * 3, 0, k.pos.z + f.z * 3), f.clone().multiplyScalar(Math.max(66, k.speed + 28))); p.target = karts.find(o => o.rank === k.rank - 1 && !o.finished) || null; if (k.isPlayer) sfx(600, 0.2, 'square', 0.06, -300); break; }
     case 'bomb': { const p = spawnProj('bomb', k, new V3(k.pos.x + f.x * 2.5, 0, k.pos.z + f.z * 2.5), f.clone().multiplyScalar(k.speed + 22)); p.y = k.y + 1.5; p.vy = 11; p.fuse = 2.4; if (k.isPlayer) sfx(240, 0.2, 'triangle', 0.07, 120); break; }
-    case 'lightning': { for (const o of karts) if (o !== k) zapKart(o); lightningFlash(); if (NET.on) netEv({ e:'zap', o:k.nid }); break; }
+    case 'lightning': { for (const o of karts) if (o !== k) zapKart(o, k); lightningFlash(); if (NET.on) netEv({ e:'zap', o:k.nid }); break; }
     case 'shield': k.shieldT = 12; if (k.isPlayer) { sfx(520, 0.25, 'sine', 0.08, 380); flash('🫧 护盾展开!', 700, true); } break;
     case 'mine': { const p = spawnProj('mine', k, new V3(k.pos.x - f.x * 3.2, 0, k.pos.z - f.z * 3.2), new V3()); p.arm = 0.6; if (k.isPlayer) sfx(260, 0.15, 'triangle', 0.07, -80); break; }
   }
@@ -2101,7 +2311,7 @@ function shieldBlock(k){
   if (k.shieldT <= 0) return false;
   k.shieldT = 0; k.invT = Math.max(k.invT, 0.5);
   for (let i = 0; i < 24; i++) sparks.emit(k.pos.x, k.y + 1.2, k.pos.z, (Math.random() - .5) * 14, 2 + Math.random() * 7, (Math.random() - .5) * 14, i % 2 ? 0x8fe8ff : 0xffffff, 0.6, 0.7, 0.1, 1, 16);
-  if (k.isPlayer) { sfx(900, 0.3, 'sine', 0.08, -500); flash('护盾挡住了!', 800, true); }
+  if (k.isPlayer) { sfx(900, 0.3, 'sine', 0.08, -500); flash('护盾挡住了!', 800, true); unlockAch('bubble'); }
   return true;
 }
 function hitKart(k, why, dur = 1.2, freeze = false){
@@ -2113,15 +2323,17 @@ function hitKart(k, why, dur = 1.2, freeze = false){
   if (k.trailing) { k.trailing = false; k.item = null; k.itemCount = 0; } // 被击中时拖在车尾的道具也掉了
   const lost = Math.min(k.pv === 'surge' ? 1 : 3, k.coins); k.coins -= lost;
   for (let i = 0; i < lost * 2; i++) sparks.emit(k.pos.x, k.y + 1.2, k.pos.z, (Math.random() - .5) * 10, 6 + Math.random() * 5, (Math.random() - .5) * 10, 0xffd23f, 0.9, 0.8, 0.4, 1, 20);
-  if (k.isPlayer) { sfx(400, 0.4, 'sawtooth', 0.08, -300); flash(why || '哎呀!', 900, true); shake(0.5); }
+  if (k.isPlayer) { sfx(400, 0.4, 'sawtooth', 0.08, -300); flash(why || '哎呀!', 900, true); shake(0.5); k.hitsTaken = (k.hitsTaken || 0) + 1; if (Q) Q.hits++; }
   for (let i = 0; i < 18; i++) sparks.emit(k.pos.x, k.y + 1, k.pos.z, (Math.random() - .5) * 12, 4 + Math.random() * 7, (Math.random() - .5) * 12, freeze ? [0xd8f6ff, 0xffffff, 0x7fd0ff][i % 3] : [0xffee88, 0xffffff, 0xffb040][i % 3], 0.7, 0.6, 0.1, 1, 18);
   return true;
 }
-function zapKart(o){
+function zapKart(o, by){
   if (o.remote || o.starT > 0 || o.out) return;
   if (shieldBlock(o)) return;
-  o.shrinkT = 4.5; hitKart(o, '被闪电劈中!', 0.7);
+  o.shrinkT = 4.5; if (hitKart(o, '被闪电劈中!', 0.7)) scoreKO(by, o);
 }
+// 玩家用道具命中别人（闯关的「道具命中」目标）
+function scoreKO(by, victim){ if (by && by.isPlayer && victim !== by && Q) { Q.ko++; flash(`🎯 命中 ×${Q.ko}`, 700, true); } }
 
 /* =====================================================================
    物理
@@ -2133,7 +2345,7 @@ function landKart(k){
     for (let i = 0; i < 10; i++) smoke.emit(k.pos.x + (Math.random() - .5) * 2.5, k.y + 0.2, k.pos.z + (Math.random() - .5) * 2.5, (Math.random() - .5) * 6, 1 + Math.random() * 2, (Math.random() - .5) * 6, TH.ground === 'snow' ? 0xffffff : TH.ground === 'sand' ? 0xe8c890 : 0xb8b0a8, 0.7, 1.4, 2.4, 0.5, 0, 2);
     if (k.isPlayer) { shake(clamp(k.airT * 0.4, 0.1, 0.4)); sfx(90, 0.12, 'triangle', 0.08); }
   }
-  if (k.trick) { k.boostT = Math.max(k.boostT, k.pv === 'blaze' ? 1.25 : 1.0); if (k.isPlayer) { sfx(300, 0.35, 'sawtooth', 0.08, 500); flash('特技加速!', 700, true); } }
+  if (k.trick) { k.boostT = Math.max(k.boostT, k.pv === 'blaze' ? 1.25 : 1.0); if (k.isPlayer) { k.tricks = (k.tricks || 0) + 1; if (Q) Q.tricks++; if (k.tricks >= 5) unlockAch('trick5'); sfx(300, 0.35, 'sawtooth', 0.08, 500); flash('特技加速!', 700, true); } }
   k.trick = false; k.trickT = 0; k.launched = false;
 }
 function respawn(k){
@@ -2199,7 +2411,8 @@ function updateKart(k, inp, dt){
       k.drifting = false; if (k.isPlayer) k.steerS *= 0.5;
       const lv = driftLv(k.charge), bm = k.pv === 'blaze' ? 1.25 : 1;
       if (lv) k.boostT = Math.max(k.boostT, DRIFT_BOOST[lv - 1] * bm);
-      if (k.isPlayer && lv === 4) { sfx(180, 0.8, 'sawtooth', 0.1, 900); [784, 988, 1175].forEach((q, i) => setTimeout(() => sfx(q, 0.12, 'square', 0.05), i * 60)); flash('🌈 彩虹漂移!', 800, true); shake(0.2); }
+      if (k.isPlayer && lv >= 2 && Q) Q.drifts++;
+      if (k.isPlayer && lv === 4) { unlockAch('rainbow'); sfx(180, 0.8, 'sawtooth', 0.1, 900); [784, 988, 1175].forEach((q, i) => setTimeout(() => sfx(q, 0.12, 'square', 0.05), i * 60)); flash('🌈 彩虹漂移!', 800, true); shake(0.2); }
       else if (k.isPlayer && lv === 3) { sfx(200, 0.6, 'sawtooth', 0.09, 600); flash('超级漂移!', 600, true); }
       else if (k.isPlayer && lv) sfx(220, lv === 2 ? 0.45 : 0.3, 'sawtooth', lv === 2 ? 0.08 : 0.07, lv === 2 ? 400 : 250);
       k.charge = 0;
@@ -2316,7 +2529,8 @@ function updateKart(k, inp, dt){
     }
   }
   for (const c of coins) {
-    if (c.t > 0 || (k.pos.x - c.pos.x) ** 2 + (k.pos.z - c.pos.z) ** 2 > 3.4 || Math.abs(k.y + 0.8 - c.pos.y) > 2) continue;
+    if (c.t > 0 || (k.pos.x - c.pos.x) ** 2 + (k.pos.z - c.pos.z) ** 2 > (k.pv === 'magnet' ? 16 : 3.4) || Math.abs(k.y + 0.8 - c.pos.y) > 2) continue;
+    if (k.isPlayer) { if (Q) Q.coins++; if (k.coins >= 9) unlockAch('rich'); }
     c.t = 10; if (k.coins < (k.pv === 'surge' ? 15 : 10)) k.coins++; k.speed = Math.min(k.speed + 1.5, MAXS * 1.5);
     if (k.isPlayer) sfx(1320, 0.09, 'square', 0.045, 400);
     for (let i = 0; i < 6; i++) sparks.emit(c.pos.x, c.pos.y, c.pos.z, (Math.random() - .5) * 6, 3 + Math.random() * 3, (Math.random() - .5) * 6, 0xffd23f, 0.4, 0.5, 0.1, 1, 10);
@@ -2374,14 +2588,16 @@ function kartVisuals(k, steer, dt, f, offroad){
     const c = new THREE.Color().setHSL((clock * 2) % 1, 1, 0.5);
     k.paint.emissive.copy(c).multiplyScalar(0.9);
     if (Math.random() < 0.6) sparks.emit(k.pos.x + (Math.random() - .5) * 2.5, k.y + Math.random() * 2.2, k.pos.z + (Math.random() - .5) * 2.5, 0, 2, 0, c.getHex(), 0.4, 0.5, 0.1);
-  } else k.paint.emissive.setHex(0);
+  } else if (k.skin && k.skin.rainbow) { const c = new THREE.Color().setHSL((clock * 0.25 + k.laneP) % 1, 0.9, 0.55); k.paint.color.copy(c); k.paint.emissive.copy(c).multiplyScalar(0.25); }
+  else if (k.skin && k.skin.glow) k.paint.emissive.copy(C(k.skin.glow)).multiplyScalar(0.6 + 0.3 * Math.sin(clock * 3));
+  else k.paint.emissive.setHex(0);
   const slope = k.air ? 0 : S[k.idx].slope * Math.cos(k.heading - S[k.idx].h);
   k.pitch = lerp(k.pitch, -Math.atan(slope) + (k.air ? -clamp(k.vy * 0.02, -0.3, 0.3) : 0), 1 - Math.pow(0.0005, dt));
   k.g.rotation.order = 'YXZ';
   k.g.rotation.set(k.pitch, k.heading, 0);
   k.g.position.set(k.pos.x, k.y, k.pos.z);
   k.g.visible = k.invT > 0 ? Math.floor(k.invT * 16) % 2 === 0 : true;
-  k.g.scale.setScalar(lerp(k.g.scale.x, k.shrinkT > 0 ? 0.6 : 1, 1 - Math.pow(0.002, dt)));
+  k.g.scale.setScalar(lerp(k.g.scale.x, (k.baseS || 1) * (k.shrinkT > 0 ? 0.6 : 1), 1 - Math.pow(0.002, dt)));
   kartExtras(k, f);
   if (k.isPlayer && k.draft > 0.25) for (let i = 0; i < 2; i++) smoke.emit(k.pos.x + (Math.random() - .5) * 5 + f.x * 5, k.y + 0.4 + Math.random() * 2.2, k.pos.z + (Math.random() - .5) * 5 + f.z * 5, -f.x * 30, 0, -f.z * 30, 0xffffff, 0.25, 0.25, 0.1, 0.55);
   const gy = k.gy > VOID + 1 ? k.gy : -1e5, h = k.y - gy;
@@ -2399,6 +2615,16 @@ function kartVisuals(k, steer, dt, f, offroad){
     }
     a.needsUpdate = true;
   }
+}
+
+// 完赛时检查的成就
+function raceAch(k){
+  let doneT; try { doneT = new Set(JSON.parse(store.get('kr-tracks-done') || '[]')); } catch (e) { doneT = new Set(); } doneT.add(T.id); store.set('kr-tracks-done', JSON.stringify([...doneT]));
+  if (doneT.size >= TRACKS.length) unlockAch('world');
+  if (mode === 'tt') return;
+  if (k.rank === 1 && karts.length + outList.length > 1) unlockAch('first_win');
+  if (k.rank <= 3 && !k.hitsTaken && karts.length + outList.length >= 4) unlockAch('nohit');
+  if (mode === 'online') unlockAch('online');
 }
 
 // ---------- 淘汰赛 ----------
@@ -2422,7 +2648,7 @@ function checkElimWinner(){
   if (karts.length !== 1 || karts[0].finished) return;
   const w = karts[0]; w.finished = true; w.finishTime = raceTime;
   if (w.isPlayer) {
-    state = 'done'; flash('🏆 坚持到最后!', 2500);
+    state = 'done'; flash('🏆 坚持到最后!', 2500); unlockAch('elim_win'); raceAch(w);
     [523, 659, 784, 1046].forEach((q, i) => setTimeout(() => sfx(q, 0.3, 'square', 0.06), i * 160));
     setTimeout(showResults, 2600);
   }
@@ -2472,8 +2698,10 @@ function onLap(k){
       state = 'done'; sfx(523, 0.2); setTimeout(() => sfx(659, 0.2), 180); setTimeout(() => sfx(784, 0.4), 360);
       updateRanks();
       flash(mode === 'tt' ? fmt(k.finishTime) : k.rank === 1 ? '🏆 冠军!' : `第 ${k.rank} 名`, 2500);
-      const key = 'kr-best-' + T.id, prev = +(store.get(key) || 0);
-      k.newBest = !prev || k.finishTime < prev; if (k.newBest) store.set(key, k.finishTime.toFixed(3));
+      if (mode !== 'quest') { const key = 'kr-best-' + T.id, prev = +(store.get(key) || 0);
+        k.newBest = !prev || k.finishTime < prev; if (k.newBest) store.set(key, k.finishTime.toFixed(3)); }
+      if (Q) { const b = karts.find(o => o.boss); if (b) Q.margin = b.finished ? b.finishTime - k.finishTime : (k.prog - b.prog) * SP / (MAXS * b.spdM); }
+      raceAch(k);
       setTimeout(showResults, 2600);
     }
   } else if (k.isPlayer && k.lap === LAPS) { flash('最后一圈!', 1600, true); sfx(784, 0.15); setTimeout(() => sfx(988, 0.3), 150); }
@@ -2484,7 +2712,7 @@ function explode(p){
   p.life = 0;
   for (let i = 0; i < 40; i++) sparks.emit(p.pos.x, p.y + 1, p.pos.z, (Math.random() - .5) * 26, Math.random() * 18, (Math.random() - .5) * 26, [0xffe060, 0xff7a10, 0xff3a00][i % 3], 0.8, 2.2, 0.4, 1, 10, 1.5);
   for (let i = 0; i < 16; i++) smoke.emit(p.pos.x + (Math.random() - .5) * 4, p.y + 1 + Math.random() * 2, p.pos.z + (Math.random() - .5) * 4, (Math.random() - .5) * 6, 3 + Math.random() * 3, (Math.random() - .5) * 6, 0x55504c, 1.6, 3, 6, 0.75, -1, 1);
-  for (const k of karts) { const d2 = (k.pos.x - p.pos.x) ** 2 + (k.pos.z - p.pos.z) ** 2; if (d2 < 64 && Math.abs(k.y - p.y) < 5 && hitKart(k, '被炸飞了!', 1.4)) { k.vy = 10; k.air = true; } }
+  for (const k of karts) { const d2 = (k.pos.x - p.pos.x) ** 2 + (k.pos.z - p.pos.z) ** 2; if (d2 < 64 && Math.abs(k.y - p.y) < 5 && hitKart(k, '被炸飞了!', 1.4)) { k.vy = 10; k.air = true; scoreKO(p.owner, k); } }
   for (const q of projs) if (q !== p && (q.pos.x - p.pos.x) ** 2 + (q.pos.z - p.pos.z) ** 2 < 64) q.life = 0;
   if (player) { const d = Math.hypot(player.pos.x - p.pos.x, player.pos.z - p.pos.z); if (d < 45) { shake(clamp(0.9 - d / 50, 0.15, 0.8)); sfx(90, 0.7, 'sawtooth', 0.12, -60); } }
 }
@@ -2539,11 +2767,11 @@ function updateProjs(dt){
           // 车尾拖着的道具挡下了这一击
           k.trailing = false; k.item = null; k.itemCount = 0;
           for (let i = 0; i < 16; i++) sparks.emit(p.pos.x, p.y + 0.8, p.pos.z, (Math.random() - .5) * 12, 3 + Math.random() * 5, (Math.random() - .5) * 12, 0xffe080, 0.5, 0.6, 0.1, 1, 16);
-          if (k.isPlayer) { sfx(700, 0.15, 'square', 0.06, -300); flash('车尾挡住了!', 800, true); }
+          if (k.isPlayer) { sfx(700, 0.15, 'square', 0.06, -300); flash('车尾挡住了!', 800, true); unlockAch('block'); }
         } else if (p.type === 'mine') {
           for (let i = 0; i < 30; i++) sparks.emit(p.pos.x, p.y + 0.8, p.pos.z, (Math.random() - .5) * 16, 3 + Math.random() * 8, (Math.random() - .5) * 16, [0xd8f6ff, 0xffffff, 0x7fd0ff][i % 3], 0.6, 0.8, 0.2, 1, 14);
-          hitKart(k, '被冻住了!', 1.5, true);
-        } else hitKart(k, p.type === 'banana' ? '踩到香蕉皮!' : p.type === 'redshell' ? '被红龟壳追上了!' : '被龟壳击中!');
+          if (hitKart(k, '被冻住了!', 1.5, true)) { scoreKO(p.owner, k); if (p.owner && p.owner.isPlayer) unlockAch('freeze'); }
+        } else if (hitKart(k, p.type === 'banana' ? '踩到香蕉皮!' : p.type === 'redshell' ? '被红龟壳追上了!' : '被龟壳击中!')) scoreKO(p.owner, k);
         p.life = 0; if (NET.on && p.pid) netEv({ e:'phit', pid:p.pid }); break;
       }
     }
@@ -2637,6 +2865,7 @@ function updateHUD(){
     setHTML('elimBox', `${danger ? '⚠ 你是最后一名!' : '淘汰倒计时'} ${Math.ceil(left)}s<small style="display:block;font-size:12px;opacity:.8">剩余 ${live} 辆车</small>`);
     $('elimBox').classList.remove('hidden'); $('elimBox').classList.toggle('danger', danger && left < 8);
   } else $('elimBox').classList.add('hidden');
+  if (Q && !el && state !== 'countdown') { setHTML('questBox', questHUD()); $('questBox').classList.remove('hidden'); } else $('questBox').classList.add('hidden');
   setHTML('time', fmt(p.finished ? p.finishTime : raceTime));
   setHTML('laps', p.lapTimes.map((t, i) => `L${i + 1} ${fmt(t)}`).join('<br>') + (ghost ? `<br>👻 最佳 ${fmt(ghost.t)}` : ''));
   setHTML('pos', `${p.rank}<small>${ORD[p.rank]}</small>`);
@@ -2699,6 +2928,71 @@ function setButtons(list){
 function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }
 const dotName = (d, me, name) => `<span class="dot" style="background:${hexStr(d.c)}"></span>${esc(name || d.n)}${me ? '（你）' : ''}`;
 function loadGhost(trackId){ try { return JSON.parse(store.get('kr-ghost-' + trackId + '-' + cc) || 'null'); } catch (e) { return null; } }
+// ---------- 闯关：评星 ----------
+const cnt = (v, s) => s.filter(x => v >= x).length, cntLe = (v, s) => s.filter(x => v <= x).length;
+function bossGap(){ const b = karts.find(o => o.boss); if (!b) return Q.margin || 0; return Q.margin ?? (player.prog - b.prog) * SP / (MAXS * b.spdM); }
+function questEval(live){
+  const L = QUEST[questIdx], g = L.goal, s = g.s, p = player, fin = live || p.finished;
+  switch (g.type) {
+    case 'rank': return fin ? cntLe(p.rank, s) : 0;
+    case 'elim': return (live || p.finished || p.out) ? cntLe(p.rank, s) : 0;
+    case 'coins': return fin ? cnt(Q.coins, s) : 0;
+    case 'drift': return fin ? cnt(Q.drifts, s) : 0;
+    case 'trick': return fin ? cnt(Q.tricks, s) : 0;
+    case 'ko': return fin ? cnt(Q.ko, s) : 0;
+    case 'nohit': return fin && p.rank <= g.need ? cntLe(Q.hits, s) : 0;
+    case 'time': return p.finished ? cntLe(p.finishTime, questTimeGoal(L)) : live ? cntLe(raceTime, questTimeGoal(L)) : 0;
+    case 'boss': { const m = bossGap(); return fin && m > 0 ? cnt(m, s) : 0; }
+  }
+  return 0;
+}
+function questHUD(){
+  const L = QUEST[questIdx], g = L.goal, s = g.s, st = questEval(true), stars = `<span class="st">${'★'.repeat(st)}${'☆'.repeat(3 - st)}</span>`;
+  const nx = (v, arr) => { const t = arr.find(x => v < x); return t === undefined ? '已满星' : `下一星 ${t}`; };
+  switch (g.type) {
+    case 'rank': return `🏁 第 ${player.rank} 名 ${stars}<small>目标：前 ${s[0]} 名</small>`;
+    case 'coins': return `🪙 ${Q.coins} 枚 ${stars}<small>${nx(Q.coins, s)} · 记得完赛</small>`;
+    case 'drift': return `🔥 漂移加速 ${Q.drifts} 次 ${stars}<small>${nx(Q.drifts, s)} · 橙色以上火花才算</small>`;
+    case 'trick': return `🤸 特技 ${Q.tricks} 次 ${stars}<small>${nx(Q.tricks, s)} · 飞跃坡道时按空格</small>`;
+    case 'ko': return `🎯 命中 ${Q.ko} 次 ${stars}<small>${nx(Q.ko, s)}</small>`;
+    case 'nohit': return `😇 被击中 ${Q.hits} 次 ${stars}<small>第 ${player.rank} 名 · 需要前 ${g.need} 名完赛</small>`;
+    case 'time': { const t = questTimeGoal(L); return `⏱ ${fmt(raceTime)} ${stars}<small>目标 ${t.map(fmt).join(' / ')}</small>`; }
+    case 'boss': { const m = bossGap(); return `👹 ${m >= 0 ? '领先' : '落后'}魔王 ${Math.abs(m).toFixed(1)} 秒 ${stars}<small>完赛时领先才算赢</small>`; }
+  }
+  return '';
+}
+function questStarRows(L){
+  const g = L.goal, s = g.s;
+  const tx = {
+    rank:i => `第 ${s[i]} 名以内完赛`, elim:i => `淘汰赛坚持到前 ${s[i]} 名`, coins:i => `收集 ${s[i]} 枚金币并完赛`,
+    drift:i => `${s[i]} 次漂移加速`, trick:i => `${s[i]} 次空中特技`, ko:i => `道具命中 ${s[i]} 次`,
+    nohit:i => `前 ${g.need} 名完赛，被击中 ≤ ${s[i]} 次`, time:i => `${fmt(questTimeGoal(L)[i])} 内完赛`,
+    boss:i => i ? `赛过魔王并领先 ${s[i]} 秒` : '赛过魔王',
+  }[g.type];
+  return [0, 1, 2].map(tx);
+}
+function questResult(){
+  const L = QUEST[questIdx], st = questEval(false);
+  if (!Q.saved) {
+    Q.saved = true;
+    const q = questStars(); if (st > (q[questIdx] || 0)) { q[questIdx] = st; store.set('kr-quest', JSON.stringify(q)); }
+    checkStarAch();
+    if (L.boss && st > 0) { unlockAch('boss1'); const q2 = questStars(); if (QUEST.every((l, i) => !l.boss || (q2[i] || 0) > 0)) unlockAch('boss_all'); }
+  }
+  const p = player, g = L.goal;
+  $('resTitle').textContent = st ? `${'⭐'.repeat(st)} 过关!` : '挑战失败';
+  const what = { rank:`第 ${p.rank} 名`, elim:`第 ${p.rank} 名`, coins:`收集 ${Q.coins} 枚金币`, drift:`漂移加速 ${Q.drifts} 次`, trick:`特技 ${Q.tricks} 次`, ko:`道具命中 ${Q.ko} 次`,
+    nohit:`第 ${p.rank} 名 · 被击中 ${Q.hits} 次`, time:`用时 ${fmt(p.finishTime)}`, boss:`${bossGap() > 0 ? '领先' : '落后'}魔王 ${Math.abs(bossGap()).toFixed(1)} 秒` }[g.type];
+  $('resSub').textContent = `第 ${questIdx + 1} 关 · ${L.name} · ${what} · 闯关总计 ${totalStars()}/${QUEST.length * 3} ★`;
+  $('resTable').innerHTML = questStarRows(L).map((t, i) => `<tr class="${i < st ? 'me' : ''}"><td>${i < st ? '⭐' : '☆'}</td><td>${t}</td><td>${i < st ? '✓ 达成' : '✗'}</td></tr>`).join('');
+  const nextOk = questIdx + 1 < QUEST.length && questUnlocked(questIdx + 1);
+  const btns = [];
+  if (nextOk) btns.push(['下一关 ▶', () => { questIdx++; store.set('kr-qidx', questIdx); startRace(); }]);
+  btns.push(['再试一次', startRace, nextOk ? 'alt' : ''], ['关卡列表', toMenu, 'alt']);
+  setButtons(btns);
+  if (!nextOk && questIdx + 1 < QUEST.length && st > 0) $('resSub').textContent += ` · 下一章需要 ${CHAPTERS[Math.floor((questIdx + 1) / 6)].need} ★`;
+}
+
 function showResults(){
   if (resultsShown) return; resultsShown = true;
   $('results').classList.remove('hidden');
@@ -2710,6 +3004,7 @@ function showResults(){
     if (!NET.host) $('resSub').textContent += ' · 等待房主返回房间…';
     return;
   }
+  if (mode === 'quest' && Q) { questResult(); return; }
   if (mode === 'elim') {
     $('resTitle').textContent = player.rank === 1 ? '🏆 最后的幸存者!' : player.rank <= 3 ? '坚持到了前三!' : '被淘汰了';
     $('resSub').textContent = `淘汰赛 · ${T.name} · ${cc}cc · 第 ${player.rank} 名 · 坚持了 ${fmt(player.out ? player.outT : player.finishTime)}`;
@@ -2720,6 +3015,7 @@ function showResults(){
   if (mode === 'tt') {
     const prev = loadGhost(T.id), better = !prev || player.finishTime < prev.t;
     if (better) store.set('kr-ghost-' + T.id + '-' + cc, JSON.stringify({ t:+player.finishTime.toFixed(3), drv:driverIdx, d:ghostRec }));
+    if (better && prev) unlockAch('tt_record');
     $('resTitle').textContent = better ? '🎉 新纪录!' : '计时赛完成';
     $('resSub').textContent = `${T.name} · ${cc}cc${prev ? ' · 之前最佳 ' + fmt(prev.t) : ''}${better && prev ? ' · 快了 ' + (prev.t - player.finishTime).toFixed(3) + ' 秒' : ''}`;
     $('resTable').innerHTML = player.lapTimes.map((t, i) => `<tr><td>L${i + 1}</td><td>第 ${i + 1} 圈${t === player.bestLap ? ' ⚡ 最快' : ''}</td><td>${fmt(t)}</td></tr>`).join('') + `<tr class="me"><td>⏱</td><td>总用时</td><td>${fmt(player.finishTime)}</td></tr>`;
@@ -2745,8 +3041,10 @@ function renderResults(){
 }
 function gpFinal(){
   const cup = CUPS[gp.cup];
-  const order = DRIVERS.map((d, i) => ({ d, i, pts:gp.pts[i] })).sort((a, b) => b.pts - a.pts || (a.i === driverIdx ? -1 : b.i === driverIdx ? 1 : 0));
+  const raced = new Set(gp.last.map(r => r.di));
+  const order = DRIVERS.map((d, i) => ({ d, i, pts:gp.pts[i] })).filter(o => raced.has(o.i)).sort((a, b) => b.pts - a.pts || (a.i === driverIdx ? -1 : b.i === driverIdx ? 1 : 0));
   const myRank = order.findIndex(o => o.i === driverIdx) + 1, trophy = ['', '🥇 金杯', '🥈 银杯', '🥉 铜杯'][myRank];
+  if (myRank === 1) unlockAch('gold_cup');
   const key = 'kr-cup-' + cup.id + '-' + cc, prev = +(store.get(key) || 9); if (myRank < prev) store.set(key, myRank);
   $('resTitle').textContent = trophy ? `${trophy}!` : '大奖赛结束';
   $('resSub').textContent = `${cup.icon} ${cup.name} · ${cc}cc · 总排名第 ${myRank}`;
@@ -2805,8 +3103,21 @@ TRACKS.push(
     jumps:[{ seg:9 }, { seg:19 }], pads:[[1,0],[7,0],[18,0]], boxes:[3,10,15,20],
     hazards:[{ type:'walker', pt:2, n:2, skin:'daruma' }, { type:'walker', pt:11, n:2, skin:'daruma' }] },
 );
+// 秘境赛道（序号 12、13）：沿用冰雪 / 熔岩主题，全新布局
+TRACKS.push(
+  { id:'aurora', theme:'snow', name:'极光冰湖', sub:'大片冰湖打滑 · 雪坡爬升 · S 形冰河 · 滚落的雪球', diff:4, width:22, edge:'wall',
+    pts:[[0,0,0],[120,0,0],[190,0,-40],[205,2,-110],[160,4,-165],[85,4,-160],[45,3,-115],[0,2,-145],[-55,3,-190],[-135,6,-175],[-190,10,-115],[-200,10,-50],[-160,6,0],[-100,2,20],[-50,0,15]],
+    jumps:[{ seg:0 }, { seg:12 }], pads:[[1,0],[8,0],[13,0]], boxes:[2,6,10,13],
+    zones:[{ type:'ice', pt:2, len:40, a:-1, b:1 }, { type:'ice', pt:6, len:30, a:-1, b:0.2 }, { type:'ice', pt:10, len:24, a:-0.2, b:1 }],
+    hazards:[{ type:'snowball', pt:4, n:1 }, { type:'snowball', pt:9, n:1 }, { type:'snowball', pt:11, n:1 }] },
+  { id:'mine', theme:'lava', name:'熔岩矿坑', sub:'悬空矿道 · 两处断桥 · 螺旋下坑 · 火球封路', diff:5, width:18, edge:'fall',
+    pts:[[0,20,0],[100,20,0],[160,18,-40],[172,15,-110],[122,12,-155],[52,10,-135],[20,8,-82],[-30,6,-62,16],[-92,5,-102,16],[-152,4,-82],[-172,4,-20],[-142,6,40],[-82,10,62],[-30,15,42]],
+    jumps:[{ seg:0, gap:7 }, { seg:10, gap:6 }], pads:[[2,0],[6,0],[12,0]], boxes:[1,5,9,12],
+    hazards:[{ type:'fireball', pt:3, n:2 }, { type:'fireball', pt:8, n:2 }, { type:'fireball', pt:12, n:2 }] },
+);
 trackIdx = +(store.get('kr-track') || 0) % TRACKS.length;
-CUPS.push({ id:'east', name:'东方杯', icon:'🏯', tracks:[6, 10, 11] }, { id:'west', name:'西方杯', icon:'🗽', tracks:[7, 8, 9] });
+CUPS.push({ id:'east', name:'东方杯', icon:'🏯', tracks:[6, 10, 11] }, { id:'west', name:'西方杯', icon:'🗽', tracks:[7, 8, 9] }, { id:'frontier', name:'秘境杯', icon:'🗻', tracks:[12, 13, 5] });
+PAR_LAP.aurora = 28; PAR_LAP.mine = 25;
 
 Object.assign(THEMES, {
   wuhan: { sky:[0x3f8fe0,0xd6eaff,0xa8c8b0], sun:[0xfff2d8,1.25,[0.45,0.75,0.4]], hemi:[0xdcecff,0x6a8a5a,0.5], fog:[0xcfe2f2,240,900], exposure:0.95, bloom:[0.22,0.35,0.9],
@@ -3639,7 +3950,7 @@ function renderLobby(){
   $('lobbyPlayers').innerHTML = ps.map(p => `<div class="lp${p.id === NET.id ? ' me' : ''}"><i style="background:${hexStr(DRIVERS[p.driver].c)}"></i><div>${esc(p.name)}${p.id === NET.id ? '（你）' : ''}<small>${DRIVERS[p.driver].n}${p.id === NET.hostId ? ' · 👑 房主' : ''}</small></div></div>`).join('')
     + Array.from({ length:Math.max(0, 6 - ps.length) }, () => `<div class="lp empty">${NET.settings.ai ? '🤖 电脑补位' : '空位'}</div>`).join('');
   const taken = new Set(ps.filter(p => p.id !== NET.id).map(p => p.driver));
-  [...$('lobbyDrivers').children].forEach((el, i) => { el.classList.toggle('sel', !!mine && mine.driver === i); el.classList.toggle('taken', taken.has(i)); });
+  [...$('lobbyDrivers').children].forEach((el, i) => { el.classList.toggle('sel', !!mine && mine.driver === i); el.classList.toggle('taken', taken.has(i)); el.classList.toggle('locked', !driverUnlocked(i)); });
   [...$('lobbyTracks').children].forEach((b, i) => { b.classList.toggle('on', NET.settings.track === i); b.disabled = !NET.host; });
   [...$('lobbyCC').children].forEach(b => { b.classList.toggle('on', +b.dataset.cc === NET.settings.cc); b.disabled = !NET.host; });
   [...$('lobbyAI').children].forEach(b => { b.classList.toggle('on', (b.dataset.ai === '1') === NET.settings.ai); b.disabled = !NET.host; });
@@ -3661,7 +3972,7 @@ function initOnlineUI(){
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, () => prompt('复制这个链接发给朋友：', url)); else prompt('复制这个链接发给朋友：', url);
   };
   const ld = $('lobbyDrivers');
-  DRIVERS.forEach((d, i) => { const el = document.createElement('div'); el.className = 'drv'; el.innerHTML = `<i style="background:${hexStr(d.c)}"></i>${d.n}<small>${d.sk}</small>`; el.title = d.sd; el.onclick = () => { driverIdx = i; store.set('kr-driver', i); netSend({ t:'driver', driver:i }); }; ld.appendChild(el); });
+  DRIVERS.forEach((d, i) => { const el = document.createElement('div'); el.className = 'drv'; el.innerHTML = `<i style="background:${hexStr(d.c)}"></i>${d.n}<small>${d.sk}</small>`; el.title = d.sd; el.onclick = () => { if (!driverUnlocked(i)) return; driverIdx = i; store.set('kr-driver', i); netSend({ t:'driver', driver:i }); }; ld.appendChild(el); });
   const lt = $('lobbyTracks');
   TRACKS.forEach((t, i) => { const b = document.createElement('button'); b.textContent = t.name; b.onclick = () => netSend({ t:'settings', settings:{ track:i } }); lt.appendChild(b); });
   [...$('lobbyCC').children].forEach(b => b.onclick = () => netSend({ t:'settings', settings:{ cc:+b.dataset.cc } }));
@@ -3680,6 +3991,11 @@ function startRace(){
   initAudio();
   MAXS = CCS[cc].max;
   if (mode === 'online') { trackIdx = NET.settings.track; cc = NET.settings.cc; MAXS = CCS[cc].max; }
+  Q = null; LAPS = 3;
+  if (mode === 'quest') {
+    const L = QUEST[questIdx]; trackIdx = L.t; cc = L.cc; MAXS = CCS[cc].max; LAPS = L.laps || 3;
+    Q = { coins:0, drifts:0, tricks:0, hits:0, ko:0, margin:null, saved:false };
+  }
   if (mode === 'gp') { if (!gp) gp = { cup:cupIdx, race:0, pts:DRIVERS.map(() => 0), awarded:false }; trackIdx = CUPS[gp.cup].tracks[gp.race]; gp.awarded = false; }
   else gp = null;
   withLoading(() => {
@@ -3687,7 +4003,7 @@ function startRace(){
     outList = [];
     spawnKarts();
     ghostRec = []; ghostAcc = 0;
-    if (mode === 'tt') { for (const b of boxes) scene.remove(b.m); boxes = []; player.item = 'mush3'; player.itemCount = 3; setupGhost(); }
+    if (mode === 'tt' || (Q && QUEST[questIdx].tt)) { for (const b of boxes) scene.remove(b.m); boxes = []; player.item = 'mush3'; player.itemCount = 3; if (mode === 'tt') setupGhost(); }
     prepMinimap();
     state = 'countdown'; cdT = 4.2; lastCd = 5; raceTime = 0; resultsShown = false;
     for (const k in keys) keys[k] = false;
@@ -3695,12 +4011,14 @@ function startRace(){
     $('hud').classList.remove('hidden'); $('touch').classList.toggle('hidden', !touch.on);
     $('touch').classList.toggle('gyro', touch.on && gyro.on); $('tilt').classList.toggle('hidden', !(touch.on && gyro.on));
     const onl = mode === 'online'; $('restartBtn2').classList.toggle('hidden', onl); $('menuBtn2').classList.toggle('hidden', onl); $('leaveBtn2').classList.toggle('hidden', !onl);
-    $('board').classList.toggle('hidden', mode === 'tt'); $('posBox').classList.toggle('hidden', mode === 'tt');
+    const solo = mode === 'tt' || (Q && karts.length === 1);
+    $('board').classList.toggle('hidden', !!solo); $('posBox').classList.toggle('hidden', !!solo);
     $('itemHint').textContent = touch.on ? '' : 'E / Shift 使用道具';
     $('lights').classList.remove('hidden'); [...$('lights').children].forEach(l => l.className = '');
     $('sub').textContent = mode === 'online' ? `联网对战 · ${T.name} · ${cc}cc · ${karts.filter(k => !k.nid.startsWith('ai')).length} 名玩家` : mode === 'gp' ? `${CUPS[gp.cup].icon} ${CUPS[gp.cup].name} 第 ${gp.race + 1}/3 场 · ${T.name} · ${cc}cc`
       : mode === 'tt' ? `计时赛 · ${T.name} · ${cc}cc${ghost ? ' · 👻 ' + fmt(ghost.t) : ''}` : mode === 'elim' ? `淘汰赛 · ${T.name} · ${cc}cc · 每 ${ELIM_EVERY} 秒淘汰最后一名` : `${T.name} · ${LAPS} 圈 · ${cc}cc`;
     if (mode === 'online' && isElim()) $('sub').textContent += ' · 淘汰赛';
+    if (Q) { const L = QUEST[questIdx]; $('sub').textContent = `闯关 ${questIdx + 1} · ${L.name} · ${T.name} · ${cc}cc${isElim() ? '' : ' · ' + LAPS + ' 圈'}`; }
     $('sub').style.opacity = 1;
     const f = player.fwd;
     camera.position.set(player.pos.x + f.x * 30 + 25, player.y + 18, player.pos.z + f.z * 30);
@@ -3708,7 +4026,8 @@ function startRace(){
   });
 }
 function toMenu(){
-  state = 'menu'; gp = null;
+  state = 'menu'; gp = null; Q = null; LAPS = 3; cc = +(store.get('kr-cc') || 100);
+  if (mode === 'quest') trackIdx = QUEST[questIdx].t;
   $('hud').classList.add('hidden'); $('touch').classList.add('hidden'); $('results').classList.add('hidden'); $('pause').classList.add('hidden'); $('menu').classList.remove('hidden');
   if (mode === 'gp') trackIdx = CUPS[cupIdx].tracks[0];
   refreshCards();
@@ -3739,7 +4058,25 @@ function drawPreview(cv, t){
     g.strokeStyle = fn(i); g.lineWidth = w + (mY ? s.ry / mY * 4 : 0); g.beginPath(); g.moveTo(ox + (s.p.x - a) * sc, oz + (s.p.z - c) * sc); g.lineTo(ox + (s2.p.x - a) * sc, oz + (s2.p.z - c) * sc); g.stroke();
   }
 }
+function renderQuestCards(){
+  const box = $('questCards'), q = questStars(), tot = totalStars();
+  box.innerHTML = CHAPTERS.map((ch, c) => `<div class="qch">${ch.name}<small>${tot >= ch.need ? '' : `🔒 需要 ${ch.need} ★`}</small></div><div class="qgrid">` +
+    QUEST.slice(c * 6, c * 6 + 6).map((L, j) => { const i = c * 6 + j, ok = questUnlocked(i), st = q[i] || 0;
+      return `<div class="qcard${i === questIdx ? ' sel' : ''}${L.boss ? ' boss' : ''}${ok ? '' : ' lock'}" data-i="${i}"><span class="no">${i + 1}</span><span class="ic">${ok ? GOAL_ICON[L.goal.type] : '🔒'}</span>${L.name}<small>${TRACKS[L.t].name} · ${L.cc}cc</small><div class="st">${'★'.repeat(st)}${'☆'.repeat(3 - st)}</div></div>`; }).join('') + '</div>').join('');
+  box.querySelectorAll('.qcard').forEach(el => el.onclick = () => {
+    const i = +el.dataset.i; if (!questUnlocked(i)) { $('questGoal').textContent = '🔒 先通过上一关' + (totalStars() < CHAPTERS[Math.floor(i / 6)].need ? `，并攒够 ${CHAPTERS[Math.floor(i / 6)].need} ★ 解锁本章` : ''); return; }
+    const t = QUEST[i].t; questIdx = i; store.set('kr-qidx', i); renderQuestCards();
+    if (t !== trackIdx) withLoading(() => buildWorld(t));
+  });
+  const L = QUEST[questIdx];
+  $('questGoal').innerHTML = `<b>第 ${questIdx + 1} 关 · ${esc(L.name)}</b>　${GOAL_ICON[L.goal.type]} ${esc(GOAL_TXT[L.goal.type](L.goal))}`;
+}
+function refreshDrivers(){
+  [...$('drivers').children].forEach((el, i) => { const lk = !driverUnlocked(i); el.classList.toggle('locked', lk); el.classList.toggle('sel', i === driverIdx); const t = el.querySelector('.lk'); if (t) t.style.display = lk ? '' : 'none'; });
+}
 function refreshCards(){
+  if (!driverUnlocked(driverIdx)) driverIdx = 0;
+  refreshDrivers(); renderQuestCards();
   [...$('trackCards').children].forEach((el, i) => {
     el.classList.toggle('sel', i === trackIdx);
     const b = mode === 'tt' ? (loadGhost(TRACKS[i].id) || {}).t : +(store.get('kr-best-' + TRACKS[i].id) || 0);
@@ -3755,10 +4092,13 @@ function applyMode(){
   [...$('modeSeg').children].forEach(b => b.classList.toggle('on', b.dataset.m === mode));
   [...$('ccSeg').children].forEach(b => b.classList.toggle('on', +b.dataset.cc === cc));
   $('modeDesc').textContent = MODE_DESC[mode];
-  $('trackCards').classList.toggle('hidden', mode === 'gp' || mode === 'online'); $('cupCards').classList.toggle('hidden', mode !== 'gp');
+  $('trackCards').classList.toggle('hidden', mode === 'gp' || mode === 'online' || mode === 'quest'); $('cupCards').classList.toggle('hidden', mode !== 'gp');
+  const qm = mode === 'quest'; $('questCards').classList.toggle('hidden', !qm); $('questGoal').classList.toggle('hidden', !qm);
+  $('ccSeg').classList.toggle('hidden', qm); $('ccLabel').classList.toggle('hidden', qm);
+  if (qm) $('modeDesc').textContent = `${MODE_DESC.quest} · 已获得 ${totalStars()} / ${QUEST.length * 3} ★`;
   $('onlinePanel').classList.toggle('hidden', mode !== 'online'); $('startBtn').classList.toggle('hidden', mode === 'online'); $('trackLabel').classList.toggle('hidden', mode === 'online');
-  $('trackLabel').textContent = mode === 'gp' ? '选择奖杯' : '选择赛道';
-  $('startBtn').textContent = { race:'开始比赛!', gp:'开始大奖赛!', tt:'开始计时!', elim:'开始淘汰赛!', online:'' }[mode];
+  $('trackLabel').textContent = mode === 'gp' ? '选择奖杯' : mode === 'quest' ? '选择关卡' : '选择赛道';
+  $('startBtn').textContent = { race:'开始比赛!', gp:'开始大奖赛!', tt:'开始计时!', elim:'开始淘汰赛!', quest:'开始闯关!', online:'' }[mode];
   refreshCards();
 }
 function buildMenu(){
@@ -3784,13 +4124,14 @@ function buildMenu(){
   const dv = $('drivers');
   DRIVERS.forEach((d, i) => {
     const el = document.createElement('div'); el.className = 'drv' + (i === driverIdx ? ' sel' : '');
-    el.innerHTML = `<i style="background:${hexStr(d.c)}"></i>${d.n}<small>${d.d}</small><div class="bars">${d.st.map((v, k) => `${STAT_NAMES[k]}<span><i style="width:${v * 20}%"></i></span>`).join('')}</div><div class="skill" title="${d.sd}">${d.sk}<small>${d.sd}</small></div>`;
-    el.onclick = () => { driverIdx = i; store.set('kr-driver', i); [...dv.children].forEach((e2, k) => e2.classList.toggle('sel', k === i)); };
+    el.innerHTML = `<i style="background:${hexStr(d.c)}"></i>${d.n}<small>${d.d}</small><div class="bars">${d.st.map((v, k) => `${STAT_NAMES[k]}<span><i style="width:${v * 20}%"></i></span>`).join('')}</div><div class="skill" title="${d.sd}">${d.sk}<small>${d.sd}</small></div>${d.req ? `<span class="lk">🔒 ${reqTxt(d.req)}</span>` : ''}`;
+    el.onclick = () => { if (!driverUnlocked(i)) { flash('🔒 ' + reqTxt(d.req) + '后解锁', 1400, true); return; } driverIdx = i; store.set('kr-driver', i); refreshDrivers(); };
     dv.appendChild(el);
   });
   [...$('modeSeg').children].forEach(b => b.onclick = () => {
     mode = b.dataset.m; if (mode !== 'online') store.set('kr-mode', mode); applyMode();
     if (mode === 'gp' && !CUPS[cupIdx].tracks.includes(trackIdx)) { trackIdx = CUPS[cupIdx].tracks[0]; withLoading(() => buildWorld(trackIdx)); }
+    if (mode === 'quest' && trackIdx !== QUEST[questIdx].t) { trackIdx = QUEST[questIdx].t; withLoading(() => buildWorld(trackIdx)); }
   });
   [...$('ccSeg').children].forEach(b => b.onclick = () => { cc = +b.dataset.cc; store.set('kr-cc', cc); applyMode(); });
   const qs = $('qualitySeg');
@@ -3801,6 +4142,16 @@ function buildMenu(){
     [...as.children].forEach(b => b.onclick = () => { assist = b.dataset.a === '1'; store.set('kr-assist', assist ? '1' : '0'); syncA(); }); syncA(); }
   initGyroUI();
   initOnlineUI();
+  $('garageBtn').onclick = () => { renderGarage(); $('menu').classList.add('hidden'); $('garage').classList.remove('hidden'); $('garage').scrollTop = 0; };
+  $('garageClose').onclick = () => { $('garage').classList.add('hidden'); $('menu').classList.remove('hidden'); refreshCards(); applyMode(); };
+}
+function renderGarage(){
+  const a = achSet();
+  $('garageSub').textContent = `成就 ${ACH.filter(x => a.has(x.id)).length} / ${ACH.length} · 闯关 ${totalStars()} / ${QUEST.length * 3} ★`;
+  $('achList').innerHTML = ACH.map(x => `<div class="ach${a.has(x.id) ? '' : ' off'}"><span class="ic">${x.i}</span><div>${x.n}<small>${x.d}</small></div></div>`).join('');
+  const sw = sk => sk.rainbow ? 'conic-gradient(#ff5e5e,#ffd23f,#4fe08a,#4fc3ff,#c45cff,#ff5e5e)' : sk.c ? hexStr(sk.c) : hexStr(DRIVERS[driverIdx].c);
+  $('skinList').innerHTML = SKINS.map(sk => { const ok = reqMet(sk.req); return `<div class="skin${sk.id === skinId ? ' sel' : ''}${ok ? '' : ' lock'}" data-id="${sk.id}"><i style="background:${sw(sk)}"></i>${ok ? '' : '🔒 '}${sk.n}<small>${ok ? (sk.id ? '已解锁' : '车手原色') : reqTxt(sk.req)}</small></div>`; }).join('');
+  $('skinList').querySelectorAll('.skin').forEach(el => el.onclick = () => { const sk = SKINS.find(x => x.id === el.dataset.id); if (!reqMet(sk.req)) return; skinId = sk.id; store.set('kr-skin', skinId); renderGarage(); });
 }
 
 /* =====================================================================
@@ -3885,7 +4236,7 @@ function step(dt){
       for (const k of karts) { probe(k); k.prog = k.lap * N + k.idx; kartVisuals(k, 0, dt, k.fwd, false); if (k.isPlayer && (keys.KeyW || keys.ArrowUp) && Math.random() < 0.4) smoke.emit(k.pos.x - k.fwd.x * 2.2, k.y + 1.05, k.pos.z - k.fwd.z * 2.2, 0, 1.5, 0, 0x888890, 0.8, 0.5, 1.4, 0.4); }
     } else {
       raceTime += dt;
-      for (const k of karts) { if (k.remote) remoteUpdate(k, dt); else updateKart(k, (!k.isPlayer || k.finished) ? aiInput(k, dt) : playerInput(), dt); }
+      for (const k of karts) { if (k.remote) remoteUpdate(k, dt); else { if (k.boss) bossAttack(k, dt); updateKart(k, (!k.isPlayer || k.finished) ? aiInput(k, dt) : playerInput(), dt); } }
       collideKarts();
       updateProjs(dt);
       if (isElim()) elimTick();

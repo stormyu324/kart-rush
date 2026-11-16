@@ -3,7 +3,8 @@
 import { DurableObject } from 'cloudflare:workers';
 
 const MAX_PLAYERS = 6;
-const TRACK_COUNT = 12;
+const TRACK_COUNT = 14;
+const DRIVER_COUNT = 8; // 6 位基础车手 + 2 位解锁车手
 const CCS = [50, 100, 150];
 
 export class RaceRoom extends DurableObject {
@@ -54,7 +55,7 @@ export class RaceRoom extends DurableObject {
         if (this.phase === 'racing' && list.length) return this.reject(ws, '比赛正在进行，请等这一场结束后再加入');
         if (!list.length) this.phase = 'lobby';
         const taken = new Set(list.map(p => p.driver));
-        let driver = Number.isInteger(m.driver) && m.driver >= 0 && m.driver < 6 ? m.driver : 0;
+        let driver = Number.isInteger(m.driver) && m.driver >= 0 && m.driver < DRIVER_COUNT ? m.driver : 0;
         if (taken.has(driver)) driver = [0, 1, 2, 3, 4, 5].find(d => !taken.has(d));
         const att = { id: 'p' + (++this.seq), name: String(m.name || '').replace(/[<>&"'\u0000-\u001f]/g, '').trim().slice(0, 12) || '车手', driver, joined: Date.now() };
         ws.serializeAttachment(att);
@@ -68,7 +69,7 @@ export class RaceRoom extends DurableObject {
         if (!me.id || this.phase !== 'lobby') return;
         const d = m.driver;
         const taken = new Set(this.players().filter(p => p.id !== me.id).map(p => p.driver));
-        if (Number.isInteger(d) && d >= 0 && d < 6 && !taken.has(d)) { me.driver = d; ws.serializeAttachment(me); }
+        if (Number.isInteger(d) && d >= 0 && d < DRIVER_COUNT && !taken.has(d)) { me.driver = d; ws.serializeAttachment(me); }
         this.lobby();
         break;
       }
