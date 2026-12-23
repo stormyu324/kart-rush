@@ -47,7 +47,7 @@
   #spd { font-size:40px; line-height:1; }
   #spd small { font-size:14px; opacity:.7; margin-left:4px; }
   #coins { font-size:24px; color:#ffd23f; margin-bottom:4px; }
-  #itemIcon.red { filter:hue-rotate(-115deg) saturate(2.4); display:inline-block; }
+  .ico { width:1.15em; height:1.15em; display:block; filter:drop-shadow(0 2px 2px rgba(0,0,0,.4)); }
   .txt { font:inherit; font-size:18px; font-weight:800; padding:10px 16px; border-radius:14px; border:2px solid rgba(255,255,255,.25); background:rgba(255,255,255,.08); color:#fff; outline:none; width:220px; text-align:center; }
   .txt:focus { border-color:var(--gold); }
   .txt.code { width:150px; letter-spacing:6px; text-transform:uppercase; font-family:"Russo One",sans-serif; }
@@ -300,7 +300,7 @@
       🎮 支持手柄：<kbd>A</kbd>/<kbd>RT</kbd> 油门 &nbsp; <kbd>B</kbd>/<kbd>LT</kbd> 刹车 &nbsp; 摇杆转向 &nbsp; <kbd>RB</kbd> 漂移 &nbsp; <kbd>LB</kbd>/<kbd>X</kbd> 道具 &nbsp; <kbd>Y</kbd> 后视 &nbsp; <kbd>Start</kbd> 开始/暂停 &nbsp; <a href="#" id="tutReset" style="color:var(--gold)">重看新手引导</a><br>
       <kbd>W</kbd><kbd>↑</kbd> 油门 &nbsp; <kbd>S</kbd><kbd>↓</kbd> 刹车/倒车 &nbsp; <kbd>A</kbd><kbd>D</kbd> 转向 &nbsp; <kbd>C</kbd> 后视<br>
       <kbd>空格</kbd> 或 <kbd>X</kbd> / <kbd>J</kbd> 转弯时按住漂移，蓄到 <span style="color:#6cf">蓝</span> / <span style="color:#ff9d2e">橙</span> / <span style="color:#c45cff">紫</span> / <span style="background:linear-gradient(90deg,#ff5e5e,#ffd23f,#4fe08a,#4fc3ff,#c45cff);-webkit-background-clip:text;color:transparent">彩虹</span>火花松开加速 · 飞跃坡道时按 <kbd>空格</kbd> 做特技，落地加速<br>
-      <kbd>E</kbd> / <kbd>Shift</kbd> 使用道具，按住可把 🍌🐢❄️ 拖在车尾挡攻击 &nbsp; 跟在别人车尾可吃尾流加速 · 收集 🪙 金币提升极速 &nbsp; <kbd>P</kbd> 暂停 &nbsp; <kbd>M</kbd> 静音 &nbsp; 倒数结束瞬间按住油门可起步加速
+      <kbd>E</kbd> / <kbd>Shift</kbd> 使用道具，按住可把油桶、轮胎、无人机、地雷拖在车尾挡攻击 &nbsp; 跟在别人车尾可吃尾流加速 · 收集 🪙 金币提升极速 &nbsp; <kbd>P</kbd> 暂停 &nbsp; <kbd>M</kbd> 静音 &nbsp; 倒数结束瞬间按住油门可起步加速
     </div>
   </div>
 </div>
@@ -442,7 +442,7 @@ const helix = (() => {
 
 // pts: [x, y, z, 路宽?]；pads/boxes/hazards 里的数字 ≥1 表示控制点序号，<1 表示赛道比例
 const TRACKS = [
-  { id:'meadow', theme:'meadow', name:'蘑菇草原', sub:'立交木桥 · 连续 S 弯 · 窄路发夹弯 · 小心乱跑的蘑菇怪', diff:2, width:20, edge:'grass', fence:9,
+  { id:'meadow', theme:'meadow', name:'向阳牧场', sub:'立交木桥 · 连续 S 弯 · 窄路发夹弯 · 小心迷路的小羊', diff:2, width:20, edge:'grass', fence:9,
     pts:[[40,0,0],[150,0,0],[205,0,-25],[225,0,-85],[200,0,-150],[150,0,-165],[115,0,-130],[120,3,-90],[100,8,-40],[95,10,0],[90,8,40],[60,3,75],[0,0,90,18],[-70,0,110,18],[-140,0,80,16],[-160,0,20,15],[-120,0,-20,15],[-150,0,-70,16],[-110,0,-110],[-50,0,-90],[-60,0,-40],[-40,0,0]],
     jumps:[{ seg:12 }], pads:[[1,4],[7,0],[19,4]], boxes:[3,11,14,19],
     hazards:[{ type:'walker', pt:13, n:2 }, { type:'walker', pt:20, n:2 }, { type:'walker', pt:5, n:1 }] },
@@ -464,7 +464,7 @@ const TRACKS = [
     jumps:[{ seg:13 }, { seg:18 }], pads:[[1,0],[7,0],[15,0]], boxes:[2,9,14,19],
     zones:[{ type:'sand', pt:2, len:22, a:0.1, b:1 }, { type:'sand', pt:16, len:26, a:-1, b:-0.1 }, { type:'sand', pt:20, len:14, a:-0.4, b:0.4 }],
     hazards:[{ type:'tornado', pt:6, n:1 }, { type:'tornado', pt:15, n:1 }, { type:'tornado', pt:20, n:1 }] },
-  { id:'rainbow', theme:'rainbow', name:'彩虹星河', sub:'螺旋爬升 · 窄路之字弯 · 两处星际断桥 · 碾压巨石', diff:5, width:16, edge:'fall',
+  { id:'rainbow', theme:'rainbow', name:'银河星轨', sub:'螺旋爬升 · 窄路之字弯 · 两处星际断桥 · 液压冲压机', diff:5, width:16, edge:'fall',
     pts: helix, jumps:[{ seg:21, gap:9 }, { seg:16, gap:8 }], pads:[[0,0],[12,0],[23,0]], boxes:[4,13,17,24],
     hazards:[{ type:'thwomp', pt:19, n:2 }, { type:'thwomp', pt:24, n:2 }, { type:'thwomp', pt:1, n:2 }] },
 ];
@@ -481,7 +481,7 @@ const THEMES = {
   desert: { sky:[0x2f86e6,0xffe2b4,0xe0b070], sun:[0xffe4bc,1.2,[-0.5,0.7,0.3]], hemi:[0xffecd2,0xb08040,0.42], fog:[0xf0d2a0,180,720], exposure:0.88, bloom:[0.2,0.4,0.92],
     road:'stone', curb:[0x2a58b8,0xf2d27a], shoulder:0xd9b27a, rail:0xc9a066, ground:'sand', groundY:0, skirt:[1,0xb89060], pillar:0xc4a070, weather:'dust', arch:[0x8a5a2a,0xffd23f] },
   rainbow: { sky:[0x020108,0x1c0c44,0x02010a], sun:[0xcfd8ff,0.9,[0.2,0.9,0.3]], hemi:[0x9a9aff,0x100020,0.7], fog:null, exposure:1.0, bloom:[0.8,0.5,0.62],
-    road:'rainbow', curb:null, rail:0x3a2a70, railGlow:0xff7ad8, ground:null, groundY:-400, skirt:[0.5,0x2a1850], pillar:null, weather:'space', stars:true, arch:[0x1a0a40,0xff5ea8], sunDisc:0 },
+    road:'rainbow', curb:null, rail:0x2a2a70, railGlow:0x5ad8ff, ground:null, groundY:-400, skirt:[0.5,0x2a1850], pillar:null, weather:'space', stars:true, arch:[0x101040,0x5af0ff], sunDisc:0 },
 };
 // st：[极速, 加速, 操控, 重量]，1~5
 const DRIVERS = [
@@ -499,9 +499,9 @@ const TRAILABLE = new Set(['banana', 'shell', 'redshell', 'mine']);
 const TRAIL_TYPES = ['', 'banana', 'shell', 'redshell', 'mine'];
 const STAT_NAMES = ['极速', '加速', '操控', '重量'];
 const CCS = { 50:{ max:33, ai:0.86 }, 100:{ max:40, ai:0.92 }, 150:{ max:47, ai:0.975 } };
-const CUPS = [ { id:'mushroom', name:'蘑菇杯', icon:'🍄', tracks:[0, 2, 4] }, { id:'star', name:'星光杯', icon:'⭐', tracks:[1, 3, 5] } ];
+const CUPS = [ { id:'mushroom', name:'原野杯', icon:'🌻', tracks:[0, 2, 4] }, { id:'star', name:'烈焰杯', icon:'🔥', tracks:[1, 3, 5] } ];
 const GP_PTS = [15, 12, 10, 8, 7, 6];
-const MODE_DESC = { online:'和朋友实时联机：创建房间后把邀请链接发给好友，最多 6 人，空位可由电脑补位', race:'和 5 位电脑车手比 3 圈', gp:'连续 3 条赛道累计积分（15 / 12 / 10 / 8 / 7 / 6），争夺金杯', tt:'独自冲刺：开局 3 个蘑菇，挑战你自己最快一次的幽灵车；跑完可以把幽灵车发给好友挑战', daily:'每天一条赛道、指定车手和难度，所有人比同一场计时赛，北京时间零点换新', elim:'开跑 25 秒后，每 20 秒淘汰一次最后一名，坚持到最后的就是冠军', quest:'4 章 24 关，每关一个挑战目标，最多 3 星；攒星解锁新章节、涂装和车手' };
+const MODE_DESC = { online:'和朋友实时联机：创建房间后把邀请链接发给好友，最多 6 人，空位可由电脑补位', race:'和 5 位电脑车手比 3 圈', gp:'连续 3 条赛道累计积分（15 / 12 / 10 / 8 / 7 / 6），争夺金杯', tt:'独自冲刺：开局 3 瓶氮气，挑战你自己最快一次的幽灵车；跑完可以把幽灵车发给好友挑战', daily:'每天一条赛道、指定车手和难度，所有人比同一场计时赛，北京时间零点换新', elim:'开跑 25 秒后，每 20 秒淘汰一次最后一名，坚持到最后的就是冠军', quest:'4 章 24 关，每关一个挑战目标，最多 3 星；攒星解锁新章节、涂装和车手' };
 const ELIM_FIRST = 25, ELIM_EVERY = 20;
 const isElim = () => mode === 'elim' || (mode === 'online' && !!NET.settings.elim) || (mode === 'quest' && !!Q && QUEST[questIdx].goal.type === 'elim');
 
@@ -517,8 +517,8 @@ const QUEST = [
   { name:'沙海拾金', t:4, cc:50, laps:2, ai:0, goal:{ type:'coins', s:[8, 12, 16] } },
   { name:'漂移入门', t:2, cc:50, laps:2, ai:3, goal:{ type:'drift', s:[3, 6, 9] } },
   { name:'火山飞人', t:1, cc:50, laps:2, ai:0, goal:{ type:'trick', s:[2, 3, 4] } },
-  { name:'草原计时', t:0, cc:50, laps:2, ai:0, tt:true, goal:{ type:'time', s:[0, 0, 0], par:[1.12, 1.03, 0.96] } },
-  { name:'草原霸主', t:0, cc:50, laps:2, ai:0, boss:{ name:'草原霸主', lv:1, c:0x5a8a2a }, goal:{ type:'boss', s:[0, 1.5, 3] } },
+  { name:'牧场计时', t:0, cc:50, laps:2, ai:0, tt:true, goal:{ type:'time', s:[0, 0, 0], par:[1.12, 1.03, 0.96] } },
+  { name:'牧场霸主', t:0, cc:50, laps:2, ai:0, boss:{ name:'牧场霸主', lv:1, c:0x5a8a2a }, goal:{ type:'boss', s:[0, 1.5, 3] } },
   { name:'毫发无伤', t:3, cc:100, laps:2, ai:5, goal:{ type:'nohit', need:3, s:[2, 1, 0] } },
   { name:'道具大师', t:6, cc:100, laps:2, ai:5, goal:{ type:'ko', s:[2, 4, 6] } },
   { name:'冰上舞者', t:12, cc:100, laps:2, ai:3, goal:{ type:'drift', s:[5, 8, 12] } },
@@ -531,7 +531,7 @@ const QUEST = [
   { name:'富士山之巅', t:11, cc:150, laps:3, ai:5, goal:{ type:'rank', s:[3, 2, 1] } },
   { name:'矿坑求生', t:13, cc:150, laps:2, ai:5, goal:{ type:'nohit', need:3, s:[2, 1, 0] } },
   { name:'熔岩魔王', t:13, cc:150, laps:2, ai:0, boss:{ name:'熔岩魔王', lv:3, c:0xff5a10 }, goal:{ type:'boss', s:[0, 1.5, 3] } },
-  { name:'彩虹冲刺', t:5, cc:150, laps:2, ai:0, tt:true, goal:{ type:'time', s:[0, 0, 0], par:[1.12, 1.03, 0.96] } },
+  { name:'星轨冲刺', t:5, cc:150, laps:2, ai:0, tt:true, goal:{ type:'time', s:[0, 0, 0], par:[1.12, 1.03, 0.96] } },
   { name:'极光淘汰', t:12, cc:150, ai:5, goal:{ type:'elim', s:[3, 2, 1] } },
   { name:'霓虹淘金', t:3, cc:150, laps:2, ai:5, goal:{ type:'coins', s:[10, 16, 22] } },
   { name:'漂移宗师', t:11, cc:150, laps:2, ai:3, goal:{ type:'drift', s:[8, 12, 16] } },
@@ -547,7 +547,7 @@ const GOAL_TXT = {
   nohit:g => `前 ${g.need} 名完赛，被击中不超过 ${g.s[0]} 次（${g.s[1]} 次 ★★，零失误 ★★★）`,
   ko:g => `用道具命中对手 ${g.s[0]} 次并完赛（${g.s[1]} 次 ★★，${g.s[2]} 次 ★★★）`,
   elim:g => `淘汰赛坚持到前 ${g.s[0]} 名（前 ${g.s[1]} 名 ★★，冠军 ★★★）`,
-  boss:g => `一对一赛过魔王（领先 ${g.s[1]} 秒 ★★，领先 ${g.s[2]} 秒 ★★★）。魔王会扔香蕉、放红龟壳！`,
+  boss:g => `一对一赛过魔王（领先 ${g.s[1]} 秒 ★★，领先 ${g.s[2]} 秒 ★★★）。魔王会丢油桶、放无人机！`,
 };
 const GOAL_ICON = { rank:'🏁', coins:'🪙', time:'⏱', drift:'🔥', trick:'🤸', nohit:'😇', ko:'🎯', elim:'💥', boss:'👹' };
 // 每条赛道一圈的参考用时（秒，按 100cc 计算；计时关的门槛 = 参考用时 × 圈数 × par × 速度系数）
@@ -569,8 +569,8 @@ function questTimeGoal(L){
 /* ---------- 成就 · 涂装 · 解锁 ---------- */
 const ACH = [
   { id:'first_win', i:'🏆', n:'首胜', d:'任意比赛拿到第一名' },
-  { id:'rainbow', i:'🌈', n:'彩虹之路', d:'打出一次彩虹漂移' },
-  { id:'block', i:'🍌', n:'背后有眼', d:'用拖在车尾的道具挡下一次攻击' },
+  { id:'rainbow', i:'🌈', n:'七彩火花', d:'打出一次彩虹漂移' },
+  { id:'block', i:'🛢️', n:'背后有眼', d:'用拖在车尾的道具挡下一次攻击' },
   { id:'bubble', i:'🫧', n:'安全气泡', d:'用护盾挡下一次攻击' },
   { id:'freeze', i:'❄️', n:'冰封千里', d:'用冰冻地雷冻住对手' },
   { id:'elim_win', i:'💥', n:'最后幸存者', d:'赢得一场淘汰赛' },
@@ -633,7 +633,23 @@ function applySkinToKart(k){
   k.paint.color.copy(C(sk.c)); k.paint.roughness = sk.rough; k.paint.metalness = sk.metal;
   k.skin = sk; if (sk.glow) k.paint.emissive.copy(C(sk.glow));
 }
-const ITEM_ICON = { mushroom:'🍄', mush3:'🍄', banana:'🍌', shell:'🐢', redshell:'🐢', bomb:'💣', lightning:'⚡', star:'⭐', shield:'🫧', mine:'❄️' };
+// 道具图标：自绘 SVG。键名是内部编号（联网协议、存档共用），不要改
+const svgI = b => `<svg class="ico" viewBox="0 0 48 48">${b}</svg>`;
+const ITEM_ICON = (() => {
+  const nitro = svgI('<g transform="rotate(20 24 24)"><rect x="15" y="14" width="18" height="29" rx="7" fill="#1f8fff" stroke="#0b2a55" stroke-width="2.5"/><rect x="15" y="25" width="18" height="8" fill="#fff"/><path d="M20 31l5-7-1 4h4l-5 6 1-3z" fill="#ff7a1a"/><rect x="20" y="8" width="8" height="7" fill="#c9d3e0" stroke="#0b2a55" stroke-width="2"/><rect x="16" y="4" width="16" height="5" rx="2.5" fill="#ff5a3c" stroke="#0b2a55" stroke-width="2"/></g>');
+  return {
+    mushroom:nitro, mush3:nitro,
+    banana:svgI('<ellipse cx="26" cy="38" rx="19" ry="6" fill="#15131f"/><ellipse cx="32" cy="37" rx="7" ry="2" fill="#7a6cff" opacity=".8"/><rect x="11" y="9" width="21" height="27" rx="3" fill="#f08a1c" stroke="#4a2606" stroke-width="2.5"/><path d="M11 17h21M11 28h21" stroke="#4a2606" stroke-width="2"/><path d="M21.500 19c3 3.500 3 6.500 0 7-3-.5-3-3.500 0-7z" fill="#15131f"/><path d="M32 13l8 5-2 4-6-3z" fill="#c9d3e0" stroke="#4a2606" stroke-width="2"/>'),
+    shell:svgI('<circle cx="24" cy="24" r="18" fill="#24262e" stroke="#0a0b10" stroke-width="2.500"/><circle cx="24" cy="24" r="17" fill="none" stroke="#565b6b" stroke-width="4" stroke-dasharray="4 4.900"/><circle cx="24" cy="24" r="9.500" fill="#dfe6ee" stroke="#0a0b10" stroke-width="2"/><path d="M24 15v18M16.200 19.500l15.600 9M31.800 19.500l-15.600 9" stroke="#7b8494" stroke-width="2.500"/><circle cx="24" cy="24" r="3" fill="#ff8a1a"/>'),
+    redshell:svgI('<path d="M12 14l24 18M36 14L12 32" stroke="#39404f" stroke-width="4"/><g fill="#9fdcff" stroke="#1c2230" stroke-width="2"><ellipse cx="11" cy="13" rx="9" ry="4"/><ellipse cx="37" cy="13" rx="9" ry="4"/><ellipse cx="11" cy="33" rx="9" ry="4"/><ellipse cx="37" cy="33" rx="9" ry="4"/></g><rect x="15" y="15" width="18" height="16" rx="6" fill="#ff4a3c" stroke="#1c2230" stroke-width="2.500"/><circle cx="24" cy="23" r="5" fill="#1c2230"/><circle cx="24" cy="23" r="2.200" fill="#ffe25a"/>'),
+    bomb:svgI('<g stroke="#5a0f0a" stroke-width="2"><rect x="8" y="16" width="11" height="26" rx="2" fill="#e2352a"/><rect x="29" y="16" width="11" height="26" rx="2" fill="#e2352a"/><rect x="18" y="13" width="12" height="30" rx="2" fill="#ff5040"/><rect x="6" y="24" width="36" height="8" fill="#ffc93c"/></g><path d="M24 13c0-6 5-3 7-8" fill="none" stroke="#e8d0a0" stroke-width="2.500"/><path d="M32 0l1.500 3.500L37 5l-3.500 1.500L32 10l-1.500-3.500L27 5l3.500-1.500z" fill="#ffe25a"/>'),
+    lightning:svgI('<g fill="none" stroke="#6fd8ff" stroke-width="3" stroke-linecap="round"><path d="M10 9a20 20 0 0 0 0 26M38 9a20 20 0 0 1 0 26"/><path d="M16 14a12 12 0 0 0 0 16M32 14a12 12 0 0 1 0 16"/></g><circle cx="24" cy="22" r="5" fill="#fff" stroke="#2a6cff" stroke-width="3"/><path d="M22 27h4l4 16H18z" fill="#8a93a6" stroke="#1c2230" stroke-width="2"/>'),
+    star:svgI('<path d="M7 34a18 18 0 1 1 34 0" fill="#241a1a" stroke="#ffb020" stroke-width="4"/><path d="M33 16a18 18 0 0 1 8 18" fill="none" stroke="#ff3c1a" stroke-width="5"/><path d="M22 31l14-14-9 17z" fill="#ff5a1a"/><circle cx="24" cy="32" r="4" fill="#fff"/><rect x="13" y="38" width="22" height="6" rx="3" fill="#ffb020"/>'),
+    shield:svgI('<path d="M24 4l17 6v13c0 11-7 17-17 21C14 40 7 34 7 23V10z" fill="#2aa6d8" stroke="#eafaff" stroke-width="3"/><path d="M24 10v28c-7-3-12-8-12-15v-9z" fill="#8fe8ff"/>'),
+    mine:svgI('<ellipse cx="24" cy="36" rx="19" ry="7" fill="#2a4a78" stroke="#0f1e36" stroke-width="2"/><path d="M9 34L14 15l5 13 5-23 5 23 5-13 5 19z" fill="#aee9ff" stroke="#3a7fa8" stroke-width="2" stroke-linejoin="round"/>'),
+  };
+})();
+const ITEM_NAME = { mushroom:'氮气瓶', mush3:'氮气瓶', banana:'漏油桶', shell:'弹射轮胎', redshell:'追踪无人机', bomb:'爆竹捆', lightning:'电磁脉冲', star:'引擎过载', shield:'护盾', mine:'冰冻地雷' };
 
 function sampleTrack(def){
   const pts = def.pts.map(p => new V3(p[0], p[1], p[2])), np = pts.length;
@@ -820,10 +836,12 @@ TEX.dot = ctex(64, 64, (g) => { const gr = g.createRadialGradient(32, 32, 0, 32,
 TEX.checker = ctex(128, 32, (g) => { for (let x = 0; x < 16; x++) for (let y = 0; y < 4; y++) { g.fillStyle = (x + y) % 2 ? '#111' : '#f4f4f4'; g.fillRect(x * 8, y * 8, 8, 8); } });
 TEX.checker.magFilter = THREE.NearestFilter;
 TEX.itembox = ctex(256, 256, (g, w, h) => {
-  const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#ff6fb8'); gr.addColorStop(.33, '#ffe25a'); gr.addColorStop(.66, '#4af0b0'); gr.addColorStop(1, '#5aa8ff');
-  g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(0, 0, w, h / 2);
-  g.lineWidth = 16; g.strokeStyle = 'rgba(255,255,255,.95)'; g.strokeRect(8, 8, w - 16, h - 16);
-  g.font = '900 170px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 14; g.strokeStyle = '#3a1a60'; g.strokeText('?', 128, 140); g.fillStyle = '#fff'; g.fillText('?', 128, 140);
+  g.fillStyle = '#12808c'; g.fillRect(0, 0, w, h); g.fillStyle = '#1aa3ac'; g.fillRect(0, 0, w, h / 2);
+  g.lineWidth = 22; g.strokeStyle = '#e8eef2'; g.strokeRect(11, 11, w - 22, h - 22);
+  g.fillStyle = '#ff9a1f'; for (const [x, y] of [[0, 0], [w - 44, 0], [0, h - 44], [w - 44, h - 44]]) g.fillRect(x, y, 44, 44);
+  g.save(); g.translate(128, 128); g.fillStyle = '#fff4d8';
+  for (let i = 0; i < 8; i++) { g.rotate(Math.PI / 4); g.fillRect(-13, -72, 26, 30); }
+  g.beginPath(); g.arc(0, 0, 52, 0, 7); g.fill(); g.fillStyle = '#12606a'; g.beginPath(); g.arc(0, 0, 22, 0, 7); g.fill(); g.restore();
 });
 TEX.pad = ctex(128, 256, (g, w, h) => {
   const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, '#ff5a00'); gr.addColorStop(.5, '#ffb000'); gr.addColorStop(1, '#ff5a00');
@@ -846,10 +864,12 @@ function roadTex(style){
   const map = ctex(W, H, (g) => {
     g.fillStyle = base; g.fillRect(0, 0, W, H);
     if (style === 'rainbow') {
-      const cols = ['#ff3b3b', '#ff9a1f', '#ffe53b', '#3bff6a', '#3bc8ff', '#5a5bff', '#c23bff'];
-      cols.forEach((c, i) => { g.fillStyle = c; g.fillRect(i * W / 7, 0, W / 7 + 1, H); });
-      g.fillStyle = 'rgba(255,255,255,.55)'; for (let i = 1; i < 7; i++) g.fillRect(i * W / 7 - 1, 0, 2, H);
-      noiseDots(g, W, H, 400, ['rgba(255,255,255,.7)'], 1, 3, 5); return;
+      // 星轨：深蓝底 + 六边形能量网格 + 青色边线
+      g.fillStyle = '#17124a'; g.fillRect(0, 0, W, H);
+      g.strokeStyle = 'rgba(96,130,255,.75)'; g.lineWidth = 3; const a = W / 6, hh = H / 8;
+      for (let i = 0; i < 5; i++) for (let k = -1; k < 9; k++) { const cx = i * a * 1.5, cy = (k + (i % 2) / 2) * hh; g.beginPath(); [[1, 0], [.5, .5], [-.5, .5], [-1, 0], [-.5, -.5], [.5, -.5]].forEach(([x, y], q) => g[q ? 'lineTo' : 'moveTo'](cx + x * a, cy + y * hh)); g.closePath(); g.stroke(); }
+      g.fillStyle = '#5af0ff'; g.fillRect(6, 0, 9, H); g.fillRect(W - 15, 0, 9, H); g.fillStyle = '#dfe8ff'; g.fillRect(W / 2 - 4, 0, 8, H * 0.4);
+      noiseDots(g, W, H, 260, ['rgba(255,255,255,.7)'], 1, 3, 5); return;
     }
     if (style === 'stone' || style === 'cobble') {
       for (let y = 0; y < H; y += 32) for (let x = -(y / 32 % 2) * 24; x < W; x += 48) {
@@ -876,7 +896,7 @@ function roadTex(style){
   CTEX_K = 1;
   const P = { asphalt:[0.82, 0], basalt:[0.75, 0], snowroad:[0.6, 0], wet:[0.22, 0.25], stone:[0.9, 0], cobble:[0.85, 0], rainbow:[0.35, 0.2] }[style];
   const nrm = style === 'rainbow' ? null : normalFrom(map.image, style === 'stone' || style === 'cobble' ? 5 : 3);
-  return new THREE.MeshStandardMaterial({ map, emissiveMap:emi, normalMap:nrm, normalScale:new THREE.Vector2(0.9, 0.9), emissive:emi ? C(0xffffff) : C(0), emissiveIntensity: style === 'rainbow' ? 0.3 : style === 'basalt' ? 0.8 : 1.3,
+  return new THREE.MeshStandardMaterial({ map, emissiveMap:emi, normalMap:nrm, normalScale:new THREE.Vector2(0.9, 0.9), emissive:emi ? C(0xffffff) : C(0), emissiveIntensity: style === 'rainbow' ? 0.8 : style === 'basalt' ? 0.8 : 1.3,
     roughness:P[0], metalness:P[1], transparent: style === 'rainbow', opacity: style === 'rainbow' ? 0.92 : 1, side:THREE.DoubleSide });
 }
 function groundTex(kind){ CTEX_K = QUALITY[quality].tex; const t = groundTex0(kind); CTEX_K = 1; return t; }
@@ -1072,7 +1092,7 @@ const boardRows = (top, myRank, btn) => top.map((e, i) => `<tr class="${myRank =
 async function refreshDaily(){
   const cfg = curDailyCfg(), tid = TRACKS[cfg.track].id;
   const chOn = challenge && challenge.track === tid && challenge.cc === cfg.cc;
-  $('dailyInfo').innerHTML = `📅 ${cfg.day} · <b>${TRACKS[cfg.track].name}</b> · ${cfg.cc}cc · 指定车手 <b>${DRIVERS[cfg.drv].n}</b> · ${cfg.laps} 圈 · 开局 3 个蘑菇`
+  $('dailyInfo').innerHTML = `📅 ${cfg.day} · <b>${TRACKS[cfg.track].name}</b> · ${cfg.cc}cc · 指定车手 <b>${DRIVERS[cfg.drv].n}</b> · ${cfg.laps} 圈 · 开局 3 瓶氮气`
     + (chOn ? `<br>👻 这次和 ${esc(challenge.name)}（${fmt(challenge.t)}）的幽灵车同场 <a href="#" id="dropCh2" style="color:var(--gold)">不比了</a>` : '<br>点排行榜上的「挑战」，可以和那位玩家的幽灵车同场跑');
   if (chOn) $('dropCh2').onclick = e => { e.preventDefault(); challenge = null; refreshDaily(); };
   if (!dailyData) $('dailyBoard').innerHTML = '<tr><td>⏳</td><td>正在读取排行榜…</td><td></td></tr>';
@@ -1492,14 +1512,6 @@ function buildCoins(){
     new THREE.MeshStandardMaterial({ color:C(0xffcc22), metalness:1, roughness:0.25, emissive:C(0xff9a00), emissiveIntensity:0.35 }), coins.length);
   coinMesh.castShadow = true; scene.add(coinMesh);
 }
-function faceTex(eyeCol, bg, mouth){
-  return ctex(128, 128, (g, w, h) => {
-    g.fillStyle = bg; g.fillRect(0, 0, w, h);
-    for (const x of [38, 90]) { g.fillStyle = '#fff'; g.beginPath(); g.ellipse(x, 52, 16, 20, 0, 0, 7); g.fill(); g.fillStyle = eyeCol; g.beginPath(); g.arc(x + (x < 64 ? 4 : -4), 56, 8, 0, 7); g.fill(); }
-    g.strokeStyle = '#111'; g.lineWidth = 7; g.beginPath(); g.moveTo(18, 24); g.lineTo(56, 38); g.moveTo(110, 24); g.lineTo(72, 38); g.stroke();
-    if (mouth) { g.fillStyle = '#111'; g.fillRect(36, 88, 56, 16); g.fillStyle = '#fff'; for (let x = 40; x < 90; x += 12) g.fillRect(x, 88, 7, 7); }
-  });
-}
 function buildHazards(){
   const list = T.hazards || [];
   for (const spec of list) {
@@ -1514,11 +1526,12 @@ function makeHazard(h, j){
   const s0 = S[h.idx];
   if (h.type === 'walker') {
     const g = new THREE.Group();
-    g.add(new THREE.Mesh(mergeGeos([{ geo:new THREE.CylinderGeometry(0.75, 0.95, 1.3, 12), m:M4(0, 0.85, 0), color:0xfff0d4 },
-      { geo:new THREE.SphereGeometry(1.35, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), m:M4(0, 1.4, 0, 0, 0, 0, 1, 0.85, 1), color:j % 2 ? 0x8a4a22 : 0xd8322e },
-      { geo:new THREE.BoxGeometry(0.55, 0.3, 0.8), m:M4(-0.45, 0.15, 0.1), color:0x4a2a16 }, { geo:new THREE.BoxGeometry(0.55, 0.3, 0.8), m:M4(0.45, 0.15, 0.1), color:0x4a2a16 },
-      { geo:new THREE.SphereGeometry(0.2, 8, 6), m:M4(-0.3, 1.05, 0.72), color:0xffffff }, { geo:new THREE.SphereGeometry(0.2, 8, 6), m:M4(0.3, 1.05, 0.72), color:0xffffff },
-      { geo:new THREE.SphereGeometry(0.1, 6, 5), m:M4(-0.3, 1.05, 0.9), color:0x111111 }, { geo:new THREE.SphereGeometry(0.1, 6, 5), m:M4(0.3, 1.05, 0.9), color:0x111111 }]), vcMat({ roughness:0.6 })));
+    // 迷路的小羊
+    const wool = j % 2 ? 0x8a7a6c : 0xfaf6ee, face = j % 2 ? 0xf0dcc4 : 0x3a3230, ball = (r, x, y, z) => ({ geo:new THREE.IcosahedronGeometry(r, 1), m:M4(x, y, z), color:wool });
+    g.add(new THREE.Mesh(mergeGeos([ball(0.85, 0, 1.25, 0), ball(0.7, 0, 1.3, -0.65), ball(0.62, 0.42, 1.45, -0.2), ball(0.62, -0.42, 1.45, -0.2), ball(0.6, 0, 1.4, 0.55), ball(0.3, 0, 1.4, -1.35), ball(0.32, 0, 2.05, 0.95),
+      { geo:new THREE.SphereGeometry(0.42, 12, 10), m:M4(0, 1.65, 1.15, 0.2, 0, 0, 0.85, 1, 1.15), color:face },
+      ...[-1, 1].flatMap(x => [{ geo:new THREE.SphereGeometry(0.2, 8, 6), m:M4(x * 0.48, 1.75, 1.0, 0, 0, x * -0.5, 1.4, 0.5, 0.7), color:face }, { geo:new THREE.SphereGeometry(0.09, 8, 6), m:M4(x * 0.22, 1.78, 1.52), color:0xffffff }, { geo:new THREE.SphereGeometry(0.05, 6, 5), m:M4(x * 0.22, 1.78, 1.6), color:0x111111 },
+        ...[-0.5, 0.45].map(z => ({ geo:new THREE.CylinderGeometry(0.12, 0.12, 0.8, 7), m:M4(x * 0.35, 0.4, z), color:face }))])]), vcMat({ roughness:0.9, flatShading:true })));
     g.children[0].castShadow = true; scene.add(g); h.g = g; h.r = 1.3; h.speed = 5;
     h.update = () => {
       const s = S[h.idx], L = s.hw + 1.5, u = ((HT * h.speed / (2 * L) + h.ph) % 2 + 2) % 2, dir = u < 1 ? 1 : -1;
@@ -1527,7 +1540,7 @@ function makeHazard(h, j){
       g.position.set(h.pos.x, s.ry + Math.abs(Math.sin(HT * 9 + h.ph)) * 0.35, h.pos.z);
       g.rotation.y = Math.atan2(s.side.x * dir, s.side.z * dir); g.rotation.z = Math.sin(HT * 9 + h.ph) * 0.12;
     };
-    h.hit = k => hitKart(k, '撞到蘑菇怪!');
+    h.hit = k => hitKart(k, '撞到小羊了!');
   } else if (h.type === 'fireball') {
     const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1.3, 2), new THREE.MeshBasicMaterial({ color:C(0xffa040).multiplyScalar(3) }));
     const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.8, 1), new THREE.MeshBasicMaterial({ color:C(0xfff0a0).multiplyScalar(4) })); m.add(core);
@@ -1569,7 +1582,7 @@ function makeHazard(h, j){
       h.pos.set(lerp(s.p.x, s2.p.x, t) + s.side.x * h.lat, lerp(s.ry, s2.ry, t) + 1.2, lerp(s.p.z, s2.p.z, t) + s.side.z * h.lat);
       g.position.set(h.pos.x, h.pos.y - 1.2, h.pos.z); g.rotation.order = 'YXZ'; g.rotation.set(-Math.atan(s.slope), s.h, 0);
     };
-    // 撞车：被弹开并减速（星星状态可直接撞开）
+    // 撞车：被弹开并减速（引擎过载时可直接撞开）
     h.hit = k => {
       if (k.starT > 0 || k.invT > 0) return;
       const s = S[h.idx], sg = Math.sign(((k.pos.x - h.pos.x) * s.side.x + (k.pos.z - h.pos.z) * s.side.z) || 1);
@@ -1590,10 +1603,12 @@ function makeHazard(h, j){
     };
     h.hit = k => { if (hitKart(k, '被卷进龙卷风!', 1.4)) { k.vy = 13; k.air = true; } };
   } else if (h.type === 'thwomp') {
-    const face = faceTex('#ff3030', '#6a6890', true), side = stdMat(0x6a6890, { roughness:0.7, flatShading:true });
-    const fm = new THREE.MeshStandardMaterial({ map:face, roughness:0.7, emissive:C(0xffffff), emissiveMap:face, emissiveIntensity:0.25 });
-    const m = new THREE.Mesh(new THREE.BoxGeometry(4.4, 4, 4.4), [side, side, side, side, fm, fm]); m.castShadow = true;
-    for (const [x, z] of [[-2.2, -2.2], [2.2, -2.2], [-2.2, 2.2], [2.2, 2.2]]) { const sp = new THREE.Mesh(new THREE.ConeGeometry(0.4, 0.9, 6), side); sp.position.set(x, -2.1, z); sp.rotation.x = Math.PI; m.add(sp); }
+    // 液压冲压机：黄黑警示条压头 + 液压杆
+    const steel = stdMat(0x8a94a8, { roughness:0.35, metalness:0.7 }), warn = new THREE.MeshStandardMaterial({ map:TEX.ramp, roughness:0.6, emissive:C(0xffffff), emissiveMap:TEX.ramp, emissiveIntensity:0.25 });
+    const m = new THREE.Mesh(new THREE.BoxGeometry(4.4, 1.5, 4.4), [warn, warn, steel, steel, warn, warn]); m.castShadow = true;
+    const part = (geo, y, mat) => { const q = new THREE.Mesh(geo, mat); q.position.y = y; q.castShadow = true; m.add(q); };
+    part(new THREE.BoxGeometry(4.8, 0.6, 4.8), -1.7, steel); part(new THREE.CylinderGeometry(1.7, 2.1, 1.1, 8), -0.95, steel);
+    part(new THREE.CylinderGeometry(0.6, 0.6, 14, 14), 7.7, steel); part(new THREE.CylinderGeometry(1.0, 1.0, 0.7, 14), 1.1, stdMat(0xff8a1a, { roughness:0.5 }));
     scene.add(m); h.g = m; h.r = 2.5; h.period = 3.8; h.laneF = j % 2 ? 0.45 : -0.45; h.ph = j * 1.9 + h.idx * 0.1; h.landed = false;
     h.update = () => {
       const s = S[h.idx], t = (((HT + h.ph) % h.period) + h.period) % h.period, top = s.ry + 10, low = s.ry + 2.05;
@@ -1611,13 +1626,13 @@ function makeHazard(h, j){
       h.lat = h.laneF * s.hw; h.active = y < s.ry + 4.6;
       h.pos.set(s.p.x + s.side.x * h.lat, y - 1, s.p.z + s.side.z * h.lat); m.position.set(h.pos.x, y, h.pos.z); m.rotation.y = s.h;
     };
-    h.hit = k => hitKart(k, '被巨石压扁了!', 1.4);
+    h.hit = k => hitKart(k, '被冲压机压到了!', 1.4);
   }
   h.update(0);
 }
 // 急弯外侧的转向牌 + 轮胎墙，直道旁的广告牌
-const CHEV = { meadow:['#e53935', '#ffffff', 0], lava:['#ff7a1a', '#1a1214', 1.2], snow:['#2b6cd6', '#ffffff', 0], neon:['#20e0ff', '#0a0618', 1.6], desert:['#2a58b8', '#f2d27a', 0], rainbow:['#ff5ea8', '#1a0a40', 1.6] };
-const SPONSORS = ['卡丁狂飙', 'TURBO 涡轮', '蘑菇能量饮料', 'SPEED · 极速', '星光轮胎', 'NOVA 机油', '金币银行', '火花火花塞'];
+const CHEV = { meadow:['#e53935', '#ffffff', 0], lava:['#ff7a1a', '#1a1214', 1.2], snow:['#2b6cd6', '#ffffff', 0], neon:['#20e0ff', '#0a0618', 1.6], desert:['#2a58b8', '#f2d27a', 0], rainbow:['#5af0ff', '#101040', 1.6] };
+const SPONSORS = ['卡丁狂飙', 'TURBO 涡轮', '葵花能量饮料', 'SPEED · 极速', '远行轮胎', 'NOVA 机油', '金币银行', '火花火花塞'];
 function buildProps(rand){
   const ch = CHEV[T.theme];
   const chevT = ctex(256, 160, (g, w, h) => { g.fillStyle = ch[1]; g.fillRect(0, 0, w, h); g.fillStyle = ch[0]; for (let i = 0; i < 3; i++) { const x = 30 + i * 70; g.beginPath(); g.moveTo(x, 20); g.lineTo(x + 45, 80); g.lineTo(x, 140); g.lineTo(x + 25, 140); g.lineTo(x + 70, 80); g.lineTo(x + 25, 20); g.fill(); } g.strokeStyle = ch[0]; g.lineWidth = 10; g.strokeRect(5, 5, w - 10, h - 10); });
@@ -1819,10 +1834,13 @@ function decorMeadow(rand, dq){
   const rt = [], pt = [];
   scatter(rand, 200, HW + CURB + T.fence + 4, 380, (x, z) => { const it = [x, 0, z, rand() * 6, 0, 0, 0.8 + rand() * 0.8]; it.color = new THREE.Color().setHSL(0.28 + rand() * 0.06, 0.4, 0.55 + rand() * 0.3).getHex(); (rand() < 0.6 ? rt : pt).push(it); });
   instanced(roundTreeGeo(), addWind(vcMat({ flatShading:true }), 0.35, 0.1), rt, true, 3.6); instanced(pineGeo(false), addWind(vcMat({ flatShading:true }), 0.3, 0.09), pt, true, 3.2);
-  const dots = []; for (let k = 0; k < 7; k++) { const a = k * 0.9, rr = 1.7 + (k % 2) * 0.9; dots.push({ geo:new THREE.SphereGeometry(0.55, 8, 6), m:M4(Math.cos(a) * rr, 3.6 + Math.sqrt(Math.max(0, 11.6 - rr * rr)) * 0.8, Math.sin(a) * rr, 0, 0, 0, 1, 0.35, 1), color:0xffffff }); }
-  const mush = mergeGeos([{ geo:new THREE.CylinderGeometry(1.1, 1.5, 4, 12), m:M4(0, 2, 0), color:0xfff1d8 }, { geo:new THREE.SphereGeometry(3.4, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), m:M4(0, 3.6, 0, 0, 0, 0, 1, 0.8, 1), color:0xe8322e }, ...dots]);
-  const ms = []; scatter(rand, 34, HW + CURB + T.fence + 2, 90, (x, z) => ms.push([x, 0, z, rand() * 6, 0, 0, 0.7 + rand() * 1.5]));
-  instanced(mush, vcMat({ roughness:0.55 }), ms, true, 3.4);
+  const sunflower = mergeGeos([{ geo:new THREE.CylinderGeometry(0.22, 0.32, 6, 8), m:M4(0, 3, 0), color:0x4a8f32 }, { geo:new THREE.SphereGeometry(0.9, 8, 6), m:M4(0.9, 2.6, 0, 0, 0, 0.5, 1, 0.18, 0.5), color:0x5aa83c }, { geo:new THREE.SphereGeometry(0.9, 8, 6), m:M4(-0.9, 3.5, 0, 0, 0, -0.5, 1, 0.18, 0.5), color:0x5aa83c },
+    { geo:new THREE.CylinderGeometry(1.05, 1.05, 0.4, 18), m:M4(0, 6.4, 0.3, Math.PI / 2 - 0.2, 0, 0), color:0x5a3418 },
+    ...Array.from({ length:14 }, (_, k) => { const a = k / 14 * Math.PI * 2; return { geo:new THREE.SphereGeometry(0.75, 8, 6), m:M4(Math.cos(a) * 1.55, 6.4 + Math.sin(a) * 1.55, 0.2 - Math.sin(a) * 0.3, 0, 0, a, 1, 0.42, 0.2), color:k % 2 ? 0xffc21f : 0xffd84a }; })]);
+  const hay = mergeGeos([{ geo:new THREE.CylinderGeometry(1.7, 1.7, 2.6, 18), m:M4(0, 1.7, 0, 0, 0, Math.PI / 2), color:0xdcb45a }, ...[-0.7, 0.7].map(x => ({ geo:new THREE.CylinderGeometry(1.74, 1.74, 0.14, 18), m:M4(x, 1.7, 0, 0, 0, Math.PI / 2), color:0x9a7430 })),
+    ...[-1.32, 1.32].flatMap(x => [1.2, 0.6].map((r, i) => ({ geo:new THREE.CylinderGeometry(r, r, 0.04 + i * 0.03, 16), m:M4(x, 1.7, 0, 0, 0, Math.PI / 2), color:i ? 0xe8c878 : 0xb89040 })))]);
+  const sf = [], hb = []; scatter(rand, 60, HW + CURB + T.fence + 2, 90, (x, z) => { (rand() < 0.6 ? sf : hb).push([x, 0, z, rand() * 6, 0, 0, 0.8 + rand() * 0.6]); });
+  instanced(sunflower, addWind(vcMat({ roughness:0.8 }), 0.2, 0.1), sf, true, 1.5); instanced(hay, vcMat({ roughness:1 }), hb, true, 2.6);
   const hills = []; scatter(rand, 22, 80, 700, (x, z) => { const it = [x, -12, z, rand() * 6, 0, 0, 40 + rand() * 60, 1, 0.35 + rand() * 0.35, 1]; it.color = new THREE.Color().setHSL(0.27 + rand() * 0.05, 0.45, 0.42 + rand() * 0.1).getHex(); hills.push(it); }, 600);
   instanced(new THREE.IcosahedronGeometry(1, 2), stdMat(0xffffff, { flatShading:true, roughness:1 }), hills, false);
   const cl = []; for (let i = 0; i < 30; i++) cl.push([(rand() - 0.5) * 1600, 90 + rand() * 90, (rand() - 0.5) * 1600, rand() * 6, 0, 0, 0.8 + rand() * 1.2]);
@@ -2031,7 +2049,7 @@ function decorDesert(rand, dq){
 function decorRainbow(rand, dq){
   const B = trackBounds();
   const bulbs = [];
-  for (let i = 0; i < N; i += 3) for (const sg of [-1, 1]) { const s = S[i]; if (s.gap) continue; const it = [s.p.x + s.side.x * (s.hw + 0.6) * sg, s.p.y + 0.5, s.p.z + s.side.z * (s.hw + 0.6) * sg]; it.color = [0xff5ea8, 0xffe25a, 0x5affc8, 0x5aa8ff][(i / 3) % 4]; bulbs.push(it); }
+  for (let i = 0; i < N; i += 3) for (const sg of [-1, 1]) { const s = S[i]; if (s.gap) continue; const it = [s.p.x + s.side.x * (s.hw + 0.6) * sg, s.p.y + 0.5, s.p.z + s.side.z * (s.hw + 0.6) * sg]; it.color = [0x5af0ff, 0x8a7aff][(i / 3) % 2]; bulbs.push(it); }
   instanced(new THREE.SphereGeometry(0.28, 8, 6), new THREE.MeshStandardMaterial({ color:C(0xffffff), emissive:C(0xffffff), emissiveIntensity:1.4 }), bulbs, false);
   const planetTex = (cols, seed) => ctex(256, 128, (g, w, h) => { const r = mulberry32(seed); for (let y = 0; y < h; y += 4) { g.fillStyle = cols[Math.floor((Math.sin(y * 0.09) * 0.5 + 0.5) * 0.8 * (cols.length) + r() * 0.99) % cols.length]; g.fillRect(0, y, w, 4); } });
   [[B.cx - 500, 160, B.cz - 700, 150, ['#e8b27a', '#c47a4a', '#f2d2a0', '#a85a3a'], true], [B.cx + 700, 260, B.cz + 200, 70, ['#5ab0ff', '#2a6ad8', '#9ad8ff'], false], [B.cx - 300, -220, B.cz + 600, 110, ['#c07aff', '#7a3ad8', '#f0c0ff'], true]].forEach(([x, y, z, r, cols, ring], i) => {
@@ -2172,7 +2190,7 @@ function makeBoss(b){
   k.bossT = 6; k.g.add(nameTag('👑 ' + b.name, b.c));
   return k;
 }
-// 魔王每隔几秒出一招：玩家在前面就放红龟壳追，在后面就往身后丢香蕉 / 地雷，偶尔扔炸弹
+// 魔王每隔几秒出一招：玩家在前面就放轮胎 / 无人机追，在后面就往身后丢油桶 / 地雷，偶尔扔爆竹
 function bossAttack(k, dt){
   if (!player || player.out || state !== 'race') return;
   k.bossT -= dt; if (k.bossT > 0 || k.spinT > 0 || k.item) return;
@@ -2288,9 +2306,9 @@ const TUT = { on:false, step:0, t:0 };
 const TUT_STEPS = ['gas', 'drift', 'item'];
 function tutText(k){
   const noBox = !boxes.length;
-  if (pad.on) return { gas:'按住 A 或右扳机 RT 加速', drift:'推摇杆转弯时按住 RB 漂移，看到橙色火花再松开', item:noBox ? '按 LB 或 X 用蘑菇加速' : '撞开彩色道具箱，按 LB 或 X 使用道具' }[k];
-  if (touch.on) return { gas:'车会自动加速，按「刹车」可以减速', drift:'转弯时按住「漂移」，看到橙色火花再松开', item:noBox ? '点「道具」用蘑菇加速' : '撞开彩色道具箱，点「道具」使用' }[k];
-  return { gas:'按住 W 或 ↑ 加速', drift:'转弯时按住空格漂移，看到橙色火花再松开', item:noBox ? '按 E 用蘑菇加速' : '撞开彩色道具箱，按 E 使用道具' }[k];
+  if (pad.on) return { gas:'按住 A 或右扳机 RT 加速', drift:'推摇杆转弯时按住 RB 漂移，看到橙色火花再松开', item:noBox ? '按 LB 或 X 用氮气加速' : '撞开道具箱，按 LB 或 X 使用道具' }[k];
+  if (touch.on) return { gas:'车会自动加速，按「刹车」可以减速', drift:'转弯时按住「漂移」，看到橙色火花再松开', item:noBox ? '点「道具」用氮气加速' : '撞开道具箱，点「道具」使用' }[k];
+  return { gas:'按住 W 或 ↑ 加速', drift:'转弯时按住空格漂移，看到橙色火花再松开', item:noBox ? '按 E 用氮气加速' : '撞开道具箱，按 E 使用道具' }[k];
 }
 function tutShow(){
   const el = $('tutBox');
@@ -2439,7 +2457,7 @@ function useItem(k){
   const f = k.fwd, before = projs.length;
   switch (k.item) {
     case 'mushroom': case 'mush3': k.boostT = Math.max(k.boostT, 1.3); k.speed = Math.max(k.speed, 45); if (k.isPlayer) { sfx(200, 0.5, 'sawtooth', 0.08, 500); shake(0.25); } break;
-    case 'star': k.starT = 7; if (k.isPlayer) for (let i = 0; i < 8; i++) setTimeout(() => sfx(600 + i * 120, 0.12, 'square', 0.05), i * 70); break;
+    case 'star': k.starT = 7; if (k.isPlayer) { sfx(90, 1.1, 'sawtooth', 0.1, 700); setTimeout(() => sfx(240, 0.6, 'sawtooth', 0.07, 500), 250); flash('🔥 引擎过载!', 800, true); } break;
     case 'banana': spawnProj('banana', k, new V3(k.pos.x - f.x * 3, 0, k.pos.z - f.z * 3), new V3()); if (k.isPlayer) sfx(300, 0.1, 'triangle', 0.08); break;
     case 'shell': { const sp = Math.max(70, k.speed + 40); spawnProj('shell', k, new V3(k.pos.x + f.x * 3, 0, k.pos.z + f.z * 3), f.clone().multiplyScalar(sp)); if (k.isPlayer) sfx(500, 0.15, 'square', 0.06, -200); break; }
     case 'redshell': { const p = spawnProj('redshell', k, new V3(k.pos.x + f.x * 3, 0, k.pos.z + f.z * 3), f.clone().multiplyScalar(Math.max(66, k.speed + 28))); p.target = karts.find(o => o.rank === k.rank - 1 && !o.finished) || null; if (k.isPlayer) sfx(600, 0.2, 'square', 0.06, -300); break; }
@@ -2456,18 +2474,24 @@ function useItem(k){
   if (k.itemCount <= 0) k.item = null;
 }
 let PG = null, PM = null, mineLightMat = null;
-function shellGeo(col){ return mergeGeos([{ geo:new THREE.SphereGeometry(0.75, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), m:M4(0, 0.35, 0), color:col }, { geo:new THREE.CylinderGeometry(0.8, 0.8, 0.3, 18), m:M4(0, 0.3, 0), color:0xffffff },
-  ...[0, 1, 2, 3, 4, 5].map(k => ({ geo:new THREE.CircleGeometry(0.22, 6), m:M4(Math.cos(k) * 0.5, 0.85, Math.sin(k) * 0.5, -Math.PI / 2 + 0.6 * Math.sin(k), 0, 0), color:0xffffff }))]); }
 function projGeos(){
   if (PG) return PG;
+  const cyl = (r, h, x, y, z, color, rx = 0, rz = 0, n = 16, r2 = r) => ({ geo:new THREE.CylinderGeometry(r, r2, h, n), m:M4(x, y, z, rx, 0, rz), color });
+  const box = (w, h, d, x, y, z, color, ry = 0, rz = 0) => ({ geo:new THREE.BoxGeometry(w, h, d), m:M4(x, y, z, 0, ry, rz), color });
   PG = {
-    redshell: shellGeo(0xe52a2a),
-    bomb: mergeGeos([{ geo:new THREE.SphereGeometry(0.75, 18, 14), m:M4(0, 0.8, 0), color:0x1c1f3a }, { geo:new THREE.CylinderGeometry(0.25, 0.25, 0.25, 10), m:M4(0, 1.6, 0), color:0x9a9aa8 },
-      { geo:new THREE.TorusGeometry(0.2, 0.05, 6, 12, Math.PI), m:M4(0, 1.75, 0), color:0xd8b070 }, { geo:new THREE.SphereGeometry(0.15, 8, 6), m:M4(-0.25, 0.95, 0.66), color:0xffffff },
-      { geo:new THREE.SphereGeometry(0.15, 8, 6), m:M4(0.25, 0.95, 0.66), color:0xffffff }, { geo:new THREE.BoxGeometry(0.35, 0.2, 0.55), m:M4(-0.35, 0.1, 0.1), color:0xffb020 }, { geo:new THREE.BoxGeometry(0.35, 0.2, 0.55), m:M4(0.35, 0.1, 0.1), color:0xffb020 }]),
-    banana: mergeGeos([{ geo:new THREE.TorusGeometry(0.55, 0.2, 10, 16, Math.PI * 1.1), m:M4(0, 0.62, 0, 0, 0, Math.PI * 0.95), color:0xffe135 }, { geo:new THREE.SphereGeometry(0.12, 6, 6), m:M4(-0.55, 0.55, 0), color:0x5a3a10 }]),
-    shell: mergeGeos([{ geo:new THREE.SphereGeometry(0.75, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), m:M4(0, 0.35, 0), color:0x1fbf3f }, { geo:new THREE.CylinderGeometry(0.8, 0.8, 0.3, 18), m:M4(0, 0.3, 0), color:0xffffff },
-      ...[0, 1, 2, 3, 4, 5].map(k => ({ geo:new THREE.CircleGeometry(0.22, 6), m:M4(Math.cos(k) * 0.5, 0.85, Math.sin(k) * 0.5, -Math.PI / 2 + 0.6 * Math.sin(k), 0, 0), color:0xeaffea }))]),
+    // 弹射轮胎：以轮心为原点，外面套一层 Group 抬高，方便滚动
+    shell: mergeGeos([{ geo:new THREE.TorusGeometry(0.58, 0.27, 10, 24), m:M4(0, 0, 0, 0, Math.PI / 2, 0), color:0x23252d }, cyl(0.42, 0.3, 0, 0, 0, 0xdfe6ee, 0, Math.PI / 2, 14), cyl(0.13, 0.42, 0, 0, 0, 0xff8a1a, 0, Math.PI / 2, 8),
+      ...Array.from({ length:10 }, (_, i) => { const a = i / 10 * Math.PI * 2; return { geo:new THREE.BoxGeometry(0.4, 0.1, 0.16), m:M4(0, Math.cos(a) * 0.84, Math.sin(a) * 0.84, a, 0, 0), color:0xff8a1a }; })]),
+    // 追踪无人机：四旋翼 + 前置镜头
+    redshell: mergeGeos([box(0.75, 0.36, 0.95, 0, 1.15, 0, 0xff4a3c), box(1.9, 0.09, 0.14, 0, 1.2, 0, 0x2a2f3c, Math.PI / 4), box(1.9, 0.09, 0.14, 0, 1.2, 0, 0x2a2f3c, -Math.PI / 4),
+      ...[[-1, -1], [1, -1], [-1, 1], [1, 1]].flatMap(([x, z]) => [cyl(0.09, 0.28, x * 0.68, 1.3, z * 0.68, 0x2a2f3c, 0, 0, 8), cyl(0.46, 0.03, x * 0.68, 1.45, z * 0.68, 0x9fdcff, 0, 0, 18)]),
+      { geo:new THREE.SphereGeometry(0.2, 12, 8), m:M4(0, 1.08, 0.5), color:0x14161f }, { geo:new THREE.SphereGeometry(0.09, 8, 6), m:M4(0, 1.08, 0.67), color:0xffe25a }]),
+    // 爆竹捆：七根红爆竹，中间扎一圈金纸
+    bomb: mergeGeos([cyl(0.27, 1.45, 0, 0.8, 0, 0xff5040, 0, 0, 10), ...Array.from({ length:6 }, (_, i) => cyl(0.25, 1.25, Math.cos(i * Math.PI / 3) * 0.5, 0.7, Math.sin(i * Math.PI / 3) * 0.5, i % 2 ? 0xe2352a : 0xc4261c, 0, 0, 10)),
+      cyl(0.8, 0.3, 0, 0.72, 0, 0xffc93c, 0, 0, 18), cyl(0.04, 0.5, 0, 1.72, 0, 0xe8d0a0, 0, 0.2, 6)]),
+    // 漏油桶：翻倒的油桶 + 一滩油
+    banana: mergeGeos([cyl(1.05, 0.05, 0.1, 0.06, 0, 0x14121c, 0, 0, 20), cyl(0.55, 0.05, 0.85, 0.055, 0.5, 0x14121c, 0, 0, 14), cyl(0.36, 0.02, -0.15, 0.095, 0.55, 0x5a4cc8, 0, 0, 12),
+      cyl(0.44, 1.1, -0.1, 0.5, 0, 0xf08a1c, 0, Math.PI / 2, 16), cyl(0.47, 0.09, -0.45, 0.5, 0, 0x6a3608, 0, Math.PI / 2, 16), cyl(0.47, 0.09, 0.25, 0.5, 0, 0x6a3608, 0, Math.PI / 2, 16), cyl(0.11, 0.12, 0.5, 0.32, 0, 0x14121c, 0, Math.PI / 2, 8)]),
     mine: mergeGeos([{ geo:new THREE.CylinderGeometry(0.85, 0.95, 0.35, 16), m:M4(0, 0.2, 0), color:0x2a4a78 }, { geo:new THREE.SphereGeometry(0.62, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), m:M4(0, 0.36, 0), color:0x9fe4ff },
       ...[0, 1, 2, 3, 4, 5].map(k => ({ geo:new THREE.ConeGeometry(0.14, 0.5, 6), m:M4(Math.cos(k * Math.PI / 3) * 0.78, 0.45, Math.sin(k * Math.PI / 3) * 0.78, 0, 0, 0), color:0xe8f8ff }))]),
     mineLight: new THREE.SphereGeometry(0.16, 8, 6),
@@ -2475,8 +2499,13 @@ function projGeos(){
   PM = vcMat({ roughness:0.3, metalness:0.1 });
   return PG;
 }
-function spawnProj(type, owner, pos, vel){
+function projMesh(type){
   const m = new THREE.Mesh(projGeos()[type], PM); m.castShadow = true; m.userData.sharedGeo = m.userData.sharedMat = true;
+  if (type !== 'shell') return m;
+  const g = new THREE.Group(); m.position.y = 0.88; g.add(m); return g;
+}
+function spawnProj(type, owner, pos, vel){
+  const m = projMesh(type);
   if (type === 'mine') { const l = new THREE.Mesh(PG.mineLight, mineLightMat || (mineLightMat = new THREE.MeshBasicMaterial({ color:0x6fe0ff }))); l.position.y = 1.0; l.userData.sharedGeo = l.userData.sharedMat = true; m.add(l); }
   const p = { type, owner, pos, vel, g:m, arm:0, idx:owner.idx, y:owner.y, life:{ shell:6, redshell:7 }[type] ?? 90, age:0, bounces:0, lat:0, along:0, gy:owner.gy, roadY:owner.roadY };
   probe(p); if (p.gy <= VOID + 1) p.gy = p.roadY;
@@ -2511,7 +2540,7 @@ function hitKart(k, why, dur = 1.2, freeze = false){
 function zapKart(o, by){
   if (o.remote || o.starT > 0 || o.out) return;
   if (shieldBlock(o)) return;
-  o.shrinkT = 4.5; if (hitKart(o, '被闪电劈中!', 0.7)) scoreKO(by, o);
+  o.shrinkT = 4.5; if (hitKart(o, '被电磁脉冲击中!', 0.7)) scoreKO(by, o);
 }
 // 玩家用道具命中别人（闯关的「道具命中」目标）
 function scoreKO(by, victim){ if (by && by.isPlayer && victim !== by && Q) { Q.ko++; flash(`🎯 命中 ×${Q.ko}`, 700, true); } }
@@ -2723,7 +2752,7 @@ function updateKart(k, inp, dt){
     if (dx * dx + dz * dz < (h.r + 1.1) ** 2 && Math.abs(k.y + 0.9 - h.pos.y) < h.r + 1.3) h.hit(k);
   }
   if (k.rolling > 0) { k.rolling -= dt; if (k.rolling <= 0) { k.rolling = 0; k.item = k.pending; k.itemCount = k.item === 'mush3' ? 3 : 1; sfx(1200, 0.15, 'square', 0.06); } }
-  // 香蕉 / 龟壳 / 冰冻地雷：按住道具键拖在车尾，可挡下身后飞来的攻击；松开才放出
+  // 油桶 / 轮胎 / 无人机 / 冰冻地雷：按住道具键拖在车尾，可挡下身后飞来的攻击；松开才放出
   if (k.isPlayer) {
     if (inp.item && k.spinT <= 0 && k.item && !k.rolling) { if (TRAILABLE.has(k.item) && k.itemCount === 1) k.trailing = true; else useItem(k); }
     if (k.trailing && (!inp.itemHeld || !k.item)) { k.trailing = false; if (k.item && k.spinT <= 0) useItem(k); }
@@ -2767,8 +2796,8 @@ function kartVisuals(k, steer, dt, f, offroad){
   if (k.inSand && Math.abs(k.speed) > 5 && Math.random() < 0.8) smoke.emit(k.pos.x - f.x * 1.4 + (Math.random() - .5) * 2, k.y + 0.3, k.pos.z - f.z * 1.4, (Math.random() - .5) * 3, 1.5 + Math.random() * 2, (Math.random() - .5) * 3, 0xb08850, 0.7, 0.6, 1.8, 0.8, 4);
   if (TH.ground === 'snow' && !k.air && Math.abs(k.speed) > 15 && Math.random() < 0.35) smoke.emit(k.pos.x - f.x * 1.4, k.y + 0.2, k.pos.z - f.z * 1.4, (Math.random() - .5) * 3, 1.5, (Math.random() - .5) * 3, 0xffffff, 0.5, 0.4, 1.0, 0.8, 4);
   if (k.starT > 0) {
-    const c = new THREE.Color().setHSL((clock * 2) % 1, 1, 0.5);
-    k.paint.emissive.copy(c).multiplyScalar(0.9);
+    const c = new THREE.Color().setHSL(0.03 + 0.08 * (0.5 + 0.5 * Math.sin(clock * 18)), 1, 0.5);
+    k.paint.emissive.copy(c).multiplyScalar(1.1);
     if (Math.random() < 0.6) sparks.emit(k.pos.x + (Math.random() - .5) * 2.5, k.y + Math.random() * 2.2, k.pos.z + (Math.random() - .5) * 2.5, 0, 2, 0, c.getHex(), 0.4, 0.5, 0.1);
   } else if (k.skin && k.skin.rainbow) { const c = new THREE.Color().setHSL((clock * 0.25 + k.laneP) % 1, 0.9, 0.55); k.paint.color.copy(c); k.paint.emissive.copy(c).multiplyScalar(0.25); }
   else if (k.skin && k.skin.glow) k.paint.emissive.copy(C(k.skin.glow)).multiplyScalar(0.6 + 0.3 * Math.sin(clock * 3));
@@ -2779,8 +2808,9 @@ function kartVisuals(k, steer, dt, f, offroad){
   k.g.rotation.set(k.pitch, k.heading, 0);
   k.g.position.set(k.pos.x, k.y, k.pos.z);
   k.g.visible = k.invT > 0 ? Math.floor(k.invT * 16) % 2 === 0 : true;
-  k.g.scale.setScalar(lerp(k.g.scale.x, (k.baseS || 1) * (k.shrinkT > 0 ? 0.6 : 1), 1 - Math.pow(0.002, dt)));
+  k.g.scale.setScalar(lerp(k.g.scale.x, k.baseS || 1, 1 - Math.pow(0.002, dt)));
   kartExtras(k, f);
+  if (k.shrinkT > 0 && Math.random() < 0.7) sparks.emit(k.pos.x + (Math.random() - .5) * 3, k.y + 0.3 + Math.random() * 2, k.pos.z + (Math.random() - .5) * 3, (Math.random() - .5) * 9, (Math.random() - .5) * 6, (Math.random() - .5) * 9, Math.random() < .5 ? 0x6fd8ff : 0xffffff, 0.18, 0.5, 0.1, 1);
   if (k.isPlayer && k.draft > 0.25) for (let i = 0; i < 2; i++) smoke.emit(k.pos.x + (Math.random() - .5) * 5 + f.x * 5, k.y + 0.4 + Math.random() * 2.2, k.pos.z + (Math.random() - .5) * 5 + f.z * 5, -f.x * 30, 0, -f.z * 30, 0xffffff, 0.25, 0.25, 0.1, 0.55);
   const gy = k.gy > VOID + 1 ? k.gy : -1e5, h = k.y - gy;
   k.blob.visible = h < 12; k.blob.position.y = Math.max(-h, -12) + 0.08; k.blob.material.opacity = 0.32 * clamp(1 - h / 10, 0, 1);
@@ -2864,9 +2894,9 @@ function kartExtras(k, f){
   if (tt !== k.trailType) {
     if (k.trailM) { scene.remove(k.trailM); k.trailM = null; }
     k.trailType = tt;
-    if (tt) { k.trailM = new THREE.Mesh(projGeos()[tt], PM); k.trailM.castShadow = true; k.trailM.userData.sharedGeo = k.trailM.userData.sharedMat = true; scene.add(k.trailM); }
+    if (tt) { k.trailM = projMesh(tt); scene.add(k.trailM); }
   }
-  if (k.trailM) { k.trailM.position.set(k.pos.x - f.x * 2.7, k.y + 0.05, k.pos.z - f.z * 2.7); k.trailM.rotation.y = k.heading + (tt === 'banana' ? 0 : clock * 3); k.trailM.visible = k.g.visible; }
+  if (k.trailM) { k.trailM.position.set(k.pos.x - f.x * 2.7, k.y + 0.05, k.pos.z - f.z * 2.7); k.trailM.rotation.y = k.heading; if (tt === 'shell') k.trailM.children[0].rotation.x += k.speed / 60 / 0.85; k.trailM.visible = k.g.visible; }
 }
 
 function onLap(k){
@@ -2919,7 +2949,9 @@ function updateProjs(dt){
         if (vd * p.lat > 0) { p.vel.x -= 2 * vd * n.x; p.vel.z -= 2 * vd * n.z; if (p.type === 'shell') p.bounces++; }
         const over = p.lat - Math.sign(p.lat) * (s.hw + 0.8); p.pos.x -= n.x * over; p.pos.z -= n.z * over;
       }
-      p.g.rotation.y += dt * 14;
+      p.g.rotation.y = Math.atan2(p.vel.x, p.vel.z);
+      if (p.type === 'shell') p.g.children[0].rotation.x += Math.hypot(p.vel.x, p.vel.z) * dt / 0.85;
+      else p.g.rotation.z = Math.sin(p.age * 9) * 0.12;
       if (p.bounces > 4) p.life = 0;
       if (Math.random() < 0.5) smoke.emit(p.pos.x, p.y + 0.3, p.pos.z, 0, 0.5, 0, 0xffffff, 0.3, 0.4, 0.8, 0.4);
       p.y = p.gy > VOID + 1 ? p.gy : p.roadY;
@@ -2953,7 +2985,7 @@ function updateProjs(dt){
         } else if (p.type === 'mine') {
           for (let i = 0; i < 30; i++) sparks.emit(p.pos.x, p.y + 0.8, p.pos.z, (Math.random() - .5) * 16, 3 + Math.random() * 8, (Math.random() - .5) * 16, [0xd8f6ff, 0xffffff, 0x7fd0ff][i % 3], 0.6, 0.8, 0.2, 1, 14);
           if (hitKart(k, '被冻住了!', 1.5, true)) { scoreKO(p.owner, k); if (p.owner && p.owner.isPlayer) unlockAch('freeze'); }
-        } else if (hitKart(k, p.type === 'banana' ? '踩到香蕉皮!' : p.type === 'redshell' ? '被红龟壳追上了!' : '被龟壳击中!')) scoreKO(p.owner, k);
+        } else if (hitKart(k, p.type === 'banana' ? '压到油渍打滑了!' : p.type === 'redshell' ? '被无人机追上了!' : '被轮胎砸中了!')) scoreKO(p.owner, k);
         p.life = 0; if (NET.on && p.pid) netEv({ e:'phit', pid:p.pid }); break;
       }
     }
@@ -2972,10 +3004,10 @@ function collideKarts(){
       let ra = (b.wt + 1) / (a.wt + b.wt + 2), rb = 1 - ra; // 越重被推得越少
       if (a.remote) { ra = 0; rb = 1; } else if (b.remote) { ra = 1; rb = 0; }
       a.pos.x -= nx * push * 2 * ra; a.pos.z -= nz * push * 2 * ra; b.pos.x += nx * push * 2 * rb; b.pos.z += nz * push * 2 * rb;
-      if (a.starT > 0 && b.starT <= 0) hitKart(b, '被星星撞飞!');
-      else if (b.starT > 0 && a.starT <= 0) hitKart(a, '被星星撞飞!');
-      else if (a.shrinkT > 0 && b.shrinkT <= 0) hitKart(a, '被压扁了!');
-      else if (b.shrinkT > 0 && a.shrinkT <= 0) hitKart(b, '被压扁了!');
+      if (a.starT > 0 && b.starT <= 0) hitKart(b, '被过载赛车撞飞!');
+      else if (b.starT > 0 && a.starT <= 0) hitKart(a, '被过载赛车撞飞!');
+      else if (a.shrinkT > 0 && b.shrinkT <= 0) hitKart(a, '断电失控!');
+      else if (b.shrinkT > 0 && a.shrinkT <= 0) hitKart(b, '断电失控!');
       else { a.speed *= 1 - 0.07 * ra; b.speed *= 1 - 0.07 * rb; if (a.isPlayer || b.isPlayer) sfx(120, 0.08, 'square', 0.05); }
     }
   }
@@ -3016,7 +3048,7 @@ function prepMinimap(){
   b.lineJoin = b.lineCap = 'round';
   let maxY = 0; for (const s of S) maxY = Math.max(maxY, s.ry);
   const order = S.map((s, i) => i).sort((a, c2) => S[a].ry - S[c2].ry);
-  for (const [w, colFn] of [[30, () => 'rgba(0,0,0,.55)'], [20, (s) => T.theme === 'rainbow' ? `hsl(${s.i / N * 360},90%,65%)` : `hsl(220,10%,${70 + (maxY ? s.ry / maxY * 25 : 0)}%)`]]) {
+  for (const [w, colFn] of [[30, () => 'rgba(0,0,0,.55)'], [20, (s) => T.theme === 'rainbow' ? '#8fa8ff' : `hsl(220,10%,${70 + (maxY ? s.ry / maxY * 25 : 0)}%)`]]) {
     for (const i of order) {
       const s = S[i], s2 = S[(i + 1) % N]; if (s.gap || s2.gap) continue;
       const [x1, y1] = map(s.p.x, s.p.z), [x2, y2] = map(s2.p.x, s2.p.z);
@@ -3058,7 +3090,8 @@ function updateHUD(){
   setHTML('coins', `🪙 ${p.coins}`);
   const slot = $('itemSlot');
   if (p.rolling > 0) { const all = Object.values(ITEM_ICON); setHTML('itemIcon', all[Math.floor(p.rolling * 14) % all.length]); setHTML('itemCnt', ''); slot.classList.add('roll'); }
-  else { slot.classList.remove('roll'); setHTML('itemIcon', p.item ? ITEM_ICON[p.item] : ''); $('itemIcon').classList.toggle('red', p.item === 'redshell'); setHTML('itemCnt', p.item && p.itemCount > 1 ? '×' + p.itemCount : ''); }
+  else { slot.classList.remove('roll'); setHTML('itemIcon', p.item ? ITEM_ICON[p.item] : ''); setHTML('itemCnt', p.item && p.itemCount > 1 ? '×' + p.itemCount : ''); }
+  setHTML('itemHint', p.item && !(p.rolling > 0) ? ITEM_NAME[p.item] + (touch.on ? '' : ' · E / Shift') : touch.on ? '' : 'E / Shift 使用道具');
   $('wrong').classList.toggle('hidden', !(p.wrongT > 1 && state === 'race'));
   const order = updateRanks();
   setHTML('board', order.map(k => `<div class="r${k.isPlayer ? ' me' : ''}"><b>${k.rank}</b><i style="background:${hexStr(k.color)}"></i>${esc(k.name)}${k.out ? ' ❌' : k.finished ? (el ? ' 🏆' : ' 🏁') : ''}</div>`).join(''));
@@ -3180,10 +3213,11 @@ function showResults(){
   TUT.on = false; tutShow();
   $('results').classList.remove('hidden');
   if (mode === 'online') {
-    $('resTitle').textContent = player.rank === 1 ? '🏆 冠军!' : player.rank <= 3 ? '登上领奖台!' : '完赛!';
+    $('resTitle').textContent = player.rank === 1 ? '🏆 冠军!' : player.rank <= 3 ? '登上领奖台!' : player.out ? '被淘汰了' : '完赛!';
     $('resSub').textContent = isElim() ? `联网淘汰赛 · ${T.name} · ${cc}cc · 第 ${player.rank} 名 · 坚持了 ${fmt(player.out ? player.outT : player.finishTime)}` : `联网对战 · ${T.name} · ${cc}cc · 用时 ${fmt(player.finishTime)}`;
     renderResults();
-    setButtons(NET.host ? [['返回房间', () => netSend({ t:'back' })], ['离开房间', netLeave, 'alt']] : [['离开房间', netLeave, 'alt']]);
+    const racing = karts.some(k => k.remote && !k.finished && !k.nid.startsWith('ai')); // 还有真人在跑，房主返回会中断他们
+    setButtons(NET.host ? [[racing ? '结束比赛，全员返回' : '返回房间', () => netSend({ t:'back' })], ['离开房间', netLeave, 'alt']] : [['离开房间', netLeave, 'alt']]);
     if (!NET.host) $('resSub').textContent += ' · 等待房主返回房间…';
     return;
   }
@@ -4234,7 +4268,6 @@ function startRace(){
     const solo = isTT() || (Q && karts.length === 1);
     $('emoBar').classList.toggle('hidden', mode !== 'online');
     $('board').classList.toggle('hidden', !!solo); $('posBox').classList.toggle('hidden', !!solo);
-    $('itemHint').textContent = touch.on ? '' : 'E / Shift 使用道具';
     $('lights').classList.remove('hidden'); [...$('lights').children].forEach(l => l.className = '');
     $('sub').textContent = mode === 'online' ? `联网对战 · ${T.name} · ${cc}cc · ${karts.filter(k => !k.nid.startsWith('ai')).length} 名玩家` : mode === 'gp' ? `${CUPS[gp.cup].icon} ${CUPS[gp.cup].name} 第 ${gp.race + 1}/3 场 · ${T.name} · ${cc}cc`
       : isTT() ? `${mode === 'daily' ? '每日挑战 ' + dailyRun.cfg.day + ' · 车手 ' + DRIVERS[driverIdx].n : '计时赛'} · ${T.name} · ${cc}cc${ghost ? ' · 👻 ' + (ghost.name || '最佳') + ' ' + fmt(ghost.t) : ''}` : mode === 'elim' ? `淘汰赛 · ${T.name} · ${cc}cc · 每 ${ELIM_EVERY} 秒淘汰最后一名` : `${T.name} · ${LAPS} 圈 · ${cc}cc`;
@@ -4277,8 +4310,8 @@ function drawPreview(cv, t){
   const sc = Math.min((W - 60) / (b - a), (H - 50) / (d - c)), ox = (W - (b - a) * sc) / 2, oz = (H - (d - c) * sc) / 2;
   const order = ss.map((s, i) => i).sort((i, j) => ss[i].ry - ss[j].ry);
   g.lineCap = 'round';
-  const roadCol = t.theme === 'rainbow' ? null : ({ lava:'#ffb070', neon:'#20e0ff', desert:'#f2d27a', giza:'#f2d27a', paris:'#ffd98a', sf:'#ff8a70' }[t.theme] || '#f4f4f4');
-  for (const [w, fn] of [[20, () => 'rgba(0,0,0,.55)'], [11, (i) => roadCol || `hsl(${i / ss.length * 360},90%,62%)`]]) for (const i of order) {
+  const roadCol = ({ rainbow:'#7f9cff', lava:'#ffb070', neon:'#20e0ff', desert:'#f2d27a', giza:'#f2d27a', paris:'#ffd98a', sf:'#ff8a70' }[t.theme] || '#f4f4f4');
+  for (const [w, fn] of [[20, () => 'rgba(0,0,0,.55)'], [11, () => roadCol]]) for (const i of order) {
     const s = ss[i], s2 = ss[(i + 1) % ss.length]; if (s.gap || s2.gap) continue;
     g.strokeStyle = fn(i); g.lineWidth = w + (mY ? s.ry / mY * 4 : 0); g.beginPath(); g.moveTo(ox + (s.p.x - a) * sc, oz + (s.p.z - c) * sc); g.lineTo(ox + (s2.p.x - a) * sc, oz + (s2.p.z - c) * sc); g.stroke();
   }
@@ -4423,7 +4456,6 @@ function step(dt){
   if (!paused) clock += dt;
   pUniform.value = renderer.getDrawingBufferSize(tmpV2).y / (2 * Math.tan(camera.fov * Math.PI / 360));
   if (!paused) for (const a of anims) a(clock, dt);
-  if (boxMat) boxMat.color.setHSL((clock * 0.15) % 1, 0.6, 0.75);
   HT = state === 'menu' ? clock : state.endsWith('countdown') ? -(cdT - 1.2) : raceTime;
   if (NET.on && (state === 'race' || state === 'done' || state === 'countdown')) { NET.sendT += dt; if (NET.sendT >= 1 / 15) { NET.sendT = 0; netSnapshot(); } }
   if (!paused) for (const h of hazards) h.update(dt);
