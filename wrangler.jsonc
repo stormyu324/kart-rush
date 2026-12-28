@@ -14,6 +14,10 @@
       {
         "name": "ROOMS",
         "class_name": "RaceRoom"
+      },
+      {
+        "name": "HUB",
+        "class_name": "Hub"
       }
     ]
   },
@@ -22,6 +26,12 @@
       "tag": "v1",
       "new_sqlite_classes": [
         "RaceRoom"
+      ]
+    },
+    {
+      "tag": "v2",
+      "new_sqlite_classes": [
+        "Hub"
       ]
     }
   ],
